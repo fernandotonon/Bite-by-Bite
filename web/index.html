@@ -360,7 +360,6 @@
                 preRun: [writePack],
                 locateFile: (path) => path + "?v=" + LOADING.build,      // wasm / worker js: same build as this page
                 qt: {
-                    environment: (new URLSearchParams(location.search).get("qtmesh_lang")) ? { QTMESH_LANG: new URLSearchParams(location.search).get("qtmesh_lang") } : {},
                     preload: ["bite-assets.json?v=" + LOADING.build],
                     onLoaded: () => { screen.style.display = "block"; gameLoaded(); setTimeout(qtKeyboardFocus, 0); },
                     onExit: (exitData) => { gameFailed(new Error("Application exit" + (exitData.code !== undefined ? ` with code ${exitData.code}` : "") + (exitData.text ? ` (${exitData.text})` : ""))); },
