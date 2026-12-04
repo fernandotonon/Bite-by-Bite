@@ -5,6 +5,7 @@
 #   scripts/generate-models.sh zombie_standard radio  # only these ids
 #   PRESET=fast scripts/generate-models.sh locker     # another TRELLIS preset (default: balanced, 1024 cascade)
 #   FALLBACK_PRESETS=fast scripts/generate-models.sh  # retry with `fast` when the balanced cascade fails
+#   TEX_RES=1024 TEXSIZE=8192 PRESET=high TRIS=0 ...  # full TRELLIS volume + 8k bake (stage buildings)
 #
 # Settings for this project (all assets, characters and props alike):
 #   --preset balanced (1024 cascade)  --target-tris 25000  --texture-size 1024  --matting best  --no-source
@@ -12,22 +13,29 @@
 # (BiRefNet 1024²); TRELLIS.2 skips matting when the input already has alpha, so RGBA concept images are
 # flattened onto their backdrop first (scripts/flatten-alpha.py). `--no-source` skips the ~20 MB
 # <id>_source.qtm3d re-bake sidecar, which the game never needs.
+# Optional: TEX_RES=512|1024 (TRELLIS.2 texture volume), TEX_SS=1|2 (--texture-supersample).
 # Output per model: assets/exported/<id>/<id>.glb + .material + PBR PNGs. Logs: assets/qtmesh-projects/logs/.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 export QTMESH_NO_TELEMETRY=1
-export QTMESH_TRELLIS2_CLI="${QTMESH_TRELLIS2_CLI:-$HOME/trellis.cpp/build-arm64/trellis-cli}"
-export QTMESH_TRELLIS2_CLI_MODELS="${QTMESH_TRELLIS2_CLI_MODELS:-$HOME/trellis.cpp/models}"
+# Prefer the trellis-cli bundled with the installed QtMeshEditor (keeps --crop-margin
+# and other flags in sync). Override with QTMESH_TRELLIS2_CLI if needed.
 Q="${QTMESH:-/opt/homebrew/bin/qtmesh}"
+Q_BIN="$(python3 -c "import os; print(os.path.realpath('$Q'))")"
+Q_MACOS="$(dirname "$Q_BIN")"
+export QTMESH_TRELLIS2_CLI="${QTMESH_TRELLIS2_CLI:-$Q_MACOS/trellis-cli}"
+export QTMESH_TRELLIS2_CLI_MODELS="${QTMESH_TRELLIS2_CLI_MODELS:-$HOME/trellis.cpp/models}"
 WATCHDOG_MIN="${WATCHDOG_MIN:-40}"
 STALL_SEC="${STALL_SEC:-600}"
 FALLBACK_PRESETS="${FALLBACK_PRESETS-}"
 PRESET="${PRESET:-balanced}"
 TRIS="${TRIS:-25000}"
 TEXSIZE="${TEXSIZE:-1024}"
+TEX_RES="${TEX_RES:-}"          # empty = qtmesh default; 1024 = full TRELLIS texture volume
+TEX_SS="${TEX_SS:-}"            # empty = default; 2 = --texture-supersample 2
 OUT_ROOT="${OUT_ROOT:-assets/exported}"
 MATTING="${MATTING:-best}"
-echo "using $Q ($($Q --version 2>/dev/null | head -1)), trellis-cli $QTMESH_TRELLIS2_CLI, preset $PRESET, tris $TRIS, tex $TEXSIZE, matting $MATTING, out $OUT_ROOT"
+echo "using $Q ($($Q --version 2>/dev/null | head -1)), trellis-cli $QTMESH_TRELLIS2_CLI, preset $PRESET, tris $TRIS, tex $TEXSIZE${TEX_RES:+, tex-res $TEX_RES}${TEX_SS:+, tex-ss $TEX_SS}, matting $MATTING, out $OUT_ROOT"
 
 mkdir -p "$OUT_ROOT" assets/qtmesh-projects/{logs,matted,flat}
 if [ $# -gt 0 ]; then ids=("$@"); else
@@ -81,11 +89,14 @@ for id in "${ids[@]}"; do
         input="assets/qtmesh-projects/matted/$id.png"
         python3 scripts/prematte.py "$img" "$input" >> "$log" 2>&1
     fi
+    extra=()
+    [ -n "$TEX_RES" ] && extra+=(--tex-res "$TEX_RES")
+    [ -n "$TEX_SS" ] && extra+=(--texture-supersample "$TEX_SS")
     rc=1
     for preset in "$PRESET" $FALLBACK_PRESETS; do
-        echo "== $id: preset $preset, $TRIS tris, ${TEXSIZE}px ($(date '+%H:%M:%S'))" | tee -a "$log"
+        echo "== $id: preset $preset, $TRIS tris, ${TEXSIZE}px${TEX_RES:+, tex-res $TEX_RES}${TEX_SS:+, ss $TEX_SS} ($(date '+%H:%M:%S'))" | tee -a "$log"
         run_with_watchdog "$WATCHDOG_MIN" "$log" "$Q" generate3d "$input" -o "$out" --backend trellis2 --preset "$preset" \
-            --target-tris "$TRIS" --texture-size "$TEXSIZE" $mattflag --no-source --seed "${SEED:-42}" >> "$log" 2>&1
+            --target-tris "$TRIS" --texture-size "$TEXSIZE" ${extra[@]+"${extra[@]}"} $mattflag --no-source --seed "${SEED:-42}" >> "$log" 2>&1
         rc=$?
         [ $rc -eq 0 ] && [ -s "$out" ] && { echo "$preset" > "$dir/.preset"; break; }
         echo "-- $id: preset $preset failed (rc=$rc)" | tee -a "$log"
@@ -94,7 +105,7 @@ for id in "${ids[@]}"; do
     if [ $rc -eq 0 ] && [ -s "$out" ]; then
         rm -f "$dir/${id}_source.qtm3d"
         python3 scripts/resize-textures.py "$dir" "$TEXSIZE" >> "$log" 2>&1
-        echo "OK   $id $(( $(date +%s) - S ))s preset=$(cat "$dir/.preset") tris=$TRIS tex=$TEXSIZE"
+        echo "OK   $id $(( $(date +%s) - S ))s preset=$(cat "$dir/.preset") tris=$TRIS tex=$TEXSIZE${TEX_RES:+ tex-res=$TEX_RES}"
     else
         echo "FAIL $id rc=$rc (see $log)"; rmdir "$dir" 2>/dev/null
     fi

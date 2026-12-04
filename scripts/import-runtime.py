@@ -14,6 +14,7 @@
 The original GLB is never modified; re-run this script after regenerating it.
 """
 import argparse
+import glob
 import os
 import re
 import shutil
@@ -66,6 +67,21 @@ def patch_qml(path, one_shot):
     return clips
 
 
+def cap_maps(maps_dir, max_size):
+    """Shrink runtime maps above max_size (power-of-two square, like the source bakes).
+
+    Qt's image reader refuses anything over 256 MB decoded (an ~10k x 10k RGBA bake is ~400 MB),
+    so an uncapped "max quality" building loads with no textures at all. The full-resolution
+    maps stay in assets/exported/<id>/ as the source."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    for p in glob.glob(os.path.join(maps_dir, "*.png")):
+        im = Image.open(p)
+        if max(im.size) > max_size:
+            im.resize((max_size, max_size), Image.LANCZOS).save(p, optimize=True)
+            print(f"  {os.path.basename(p)}: {im.size[0]}x{im.size[1]} -> {max_size}x{max_size}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("glb")
@@ -74,6 +90,8 @@ def main():
     ap.add_argument("--balsam")
     ap.add_argument("--one-shot", default="Jump,Land,Hit,Pickup,Cheer,Wave",
                     help="comma list of clips that play once")
+    ap.add_argument("--max-texture", type=int, default=4096,
+                    help="largest runtime map edge in px (0 = keep the source size)")
     a = ap.parse_args()
 
     name = a.name or os.path.splitext(os.path.basename(a.glb))[0]
@@ -91,8 +109,11 @@ def main():
         shutil.rmtree(os.path.join(a.out_dir, stale), ignore_errors=True)
     subprocess.run([balsam, staged, "-o", a.out_dir], check=True)
     shutil.rmtree(stage)
+    if a.max_texture:
+        cap_maps(os.path.join(a.out_dir, "maps"), a.max_texture)
     qml = os.path.join(a.out_dir, name + ".qml")
-    clips = patch_qml(qml, set(a.one_shot.split(",")))
+    one_shot = {s for s in a.one_shot.split(",") if s.strip()}
+    clips = patch_qml(qml, one_shot)
     n_qad = len(os.listdir(os.path.join(a.out_dir, "animations"))) if os.path.isdir(os.path.join(a.out_dir, "animations")) else 0
     print(f"{qml}: clips={clips} keyframe files={n_qad}")
 

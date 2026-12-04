@@ -17,7 +17,9 @@ for id in "${ids[@]}"; do
     trimmed="assets/exported/$id/${id}_trim.glb"
     python3 scripts/trim-base.py "$glb" "$trimmed" --trim "${TRIM:-0.005}" | tail -1
     rigged="assets/rigged/$id/${id}_rigged.glb"    # characters: the rigged + animated GLB when it exists
-    if [ -s "$rigged" ]; then python3 scripts/import-runtime.py "$rigged" "assets/runtime/$id" --name "$name" --one-shot Bite 2>&1 | tail -1
+    # All character clips (Idle/Walk/Run/Bite) loop: CharacterVisual holds each as a
+    # continuous state (biting/moving/idle), not a fire-and-forget one-shot.
+    if [ -s "$rigged" ]; then python3 scripts/import-runtime.py "$rigged" "assets/runtime/$id" --name "$name" --one-shot "" 2>&1 | tail -1
     else python3 scripts/import-runtime.py "$trimmed" "assets/runtime/$id" --name "$name" 2>&1 | tail -1; fi
 done
 python3 scripts/update-asset-manifest.py
