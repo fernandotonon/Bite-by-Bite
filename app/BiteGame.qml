@@ -21,6 +21,7 @@ FocusScope {
     property var lastResults: null
     property var lastUnlocks: null
     property var tutorialShown: ({})
+    property var autopilot: null              // --steam-capture: scripted input (scripts/CapturePlan.js) instead of the keys
     readonly property bool running: screen === "playing"
     readonly property var appArgs: Qt.application.arguments
     readonly property bool noModels: appArgs.indexOf("--no-models") >= 0
@@ -98,13 +99,14 @@ FocusScope {
     }
 
     // ---- clock ------------------------------------------------------------------------------------
+    property bool externalClock: false      // --steam-capture calls tick() itself, one fixed step per frame
     FrameAnimation {
-        running: game.running
+        running: game.running && !game.externalClock
         onTriggered: game.tick(Math.min(frameTime, 0.1))
     }
     function tick(dt) {
         input.poll()
-        sim.setInput({ x: input.moveX, z: input.moveZ, run: input.run, sneak: input.sneak })
+        sim.setInput(autopilot ? autopilot.update(dt) : { x: input.moveX, z: input.moveZ, run: input.run, sneak: input.sneak })
         sim.step(dt)
         simTime = sim.state.time
         level.simTime = simTime; hud.stateVersion = stateVersion

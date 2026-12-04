@@ -12,6 +12,7 @@ Window {
     color: "#101418"
     title: "Bite by Bite"
     readonly property bool autotest: Qt.application.arguments.indexOf("--autotest") >= 0
+    readonly property bool steamCapture: Qt.application.arguments.indexOf("--steam-capture") >= 0
 
     // Both faces of DejaVu Sans, so regular text and font.bold share one family (Cyrillic and Turkish).
     // Theme is a QtObject and cannot own these loaders. The minimal platform used by headless
@@ -35,8 +36,9 @@ Window {
     Loader {
         anchors.fill: parent
         focus: true
-        sourceComponent: win.autotest ? autoComp : gameComp
+        sourceComponent: win.autotest ? autoComp : win.steamCapture ? captureComp : gameComp
     }
     Component { id: gameComp; BiteGame { anchors.fill: parent; focus: true; onQuitRequested: Qt.quit() } }
     Component { id: autoComp; AutoTest { anchors.fill: parent } }
+    Component { id: captureComp; SteamCapture { anchors.fill: parent } }
 }

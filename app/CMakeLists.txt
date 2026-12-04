@@ -61,6 +61,7 @@ clay_app(bite_by_bite
         src/savestore.h src/savestore.cpp
         src/webaudio.h src/webaudio.cpp
         src/launcherenv.h src/launcherenv.cpp
+        src/framecapture.h src/framecapture.cpp
 
     LINK_LIBS
         Qt::Core

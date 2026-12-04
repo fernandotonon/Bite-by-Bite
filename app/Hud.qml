@@ -8,6 +8,9 @@ Item {
     property var level: null
     property var sim: null
     property int stateVersion: 0
+    // sim.state is one object mutated in place (replaced only on a restart): a `var` property holding it
+    // never signals a change, so bindings read it through cur(), which depends on stateVersion every tick
+    function cur() { stateVersion; return sim ? sim.state : null }
     readonly property var st: { stateVersion; return sim ? sim.state : null }
     property var prompt: null
     property string toast: ""
@@ -46,12 +49,12 @@ Item {
         id: squadRow
         x: 16; y: 14; spacing: 10
         Repeater {
-            model: { hud.stateVersion; return hud.st ? hud.st.squad.length : 0 }
+            model: { hud.stateVersion; return hud.cur() ? hud.cur().squad.length : 0 }
             delegate: Rectangle {
                 required property int index
-                readonly property var zb: { hud.stateVersion; return hud.st.squad[index] }
+                readonly property var zb: { hud.stateVersion; return hud.cur().squad[index] }
                 readonly property var ch: zb ? hud.sim.character(zb) : null
-                readonly property bool active: { hud.stateVersion; return index === hud.st.active }
+                readonly property bool active: { hud.stateVersion; return index === hud.cur().active }
                 readonly property string status: { hud.stateVersion; return zb.hidden ? "Hidden" : (zb.mode === "follow" ? "Following" : "Staying") }
                 width: hud.compact ? 150 : 190; height: hud.compact ? 46 : 56; radius: 10
                 function tapAction() { if (!active) { hud.sim.selectZombie(index); hud.game.refresh(); hud.game.audio.play("switch") } }
@@ -69,8 +72,8 @@ Item {
         }
         Rectangle {   // stay / follow pill
             id: followPill
-            visible: hud.st && hud.st.squad.length > 1
-            readonly property string mode: { hud.stateVersion; if (!hud.st) return "follow"; for (var i = 0; i < hud.st.squad.length; i++) if (i !== hud.st.active) return hud.st.squad[i].mode; return "follow" }
+            visible: hud.cur() && hud.cur().squad.length > 1
+            readonly property string mode: { hud.stateVersion; if (!hud.cur()) return "follow"; for (var i = 0; i < hud.cur().squad.length; i++) if (i !== hud.cur().active) return hud.cur().squad[i].mode; return "follow" }
             function tapAction() { hud.sim.toggleCommand(); hud.game.refresh() }
             anchors.verticalCenter: parent.verticalCenter
             width: pillText.implicitWidth + 28; height: hud.compact ? 40 : 46; radius: 10
@@ -85,30 +88,32 @@ Item {
     Column {
         id: objectives
         anchors.right: parent.right; anchors.rightMargin: 26; y: 24; spacing: 4
-        Text { anchors.right: parent.right; text: hud.fmtTime(hud.st ? hud.st.elapsed : 0); color: Theme.text; font.pixelSize: 26; font.bold: true; font.family: Theme.font }
+        Text { anchors.right: parent.right; text: hud.fmtTime(hud.cur() ? hud.cur().elapsed : 0); color: Theme.text; font.pixelSize: 26; font.bold: true; font.family: Theme.font }
         Text { anchors.right: parent.right; text: hud.game.mission ? Lang.tr(hud.game.mission.objectives.main.label) : ""; color: Theme.text; font.pixelSize: 14; font.family: Theme.font }
         Repeater {
             model: hud.game.mission ? hud.game.mission.objectives.optional : []
             delegate: Text {
                 required property var modelData
-                readonly property var st: hud.st ? hud.st.objectives[modelData.id] : null
+                readonly property var st: hud.cur() ? hud.cur().objectives[modelData.id] : null
+                readonly property bool done: { hud.stateVersion; return !!(st && st.done) }
+                readonly property bool failed: { hud.stateVersion; return !!(st && st.failed) }
                 anchors.right: parent.right
-                text: (st && st.done ? "✓ " : (st && st.failed ? "✗ " : "○ ")) + Lang.tr(modelData.label)
-                color: st && st.done ? Theme.accent : (st && st.failed ? Theme.danger : Theme.muted)
+                text: (done ? "✓ " : (failed ? "✗ " : "○ ")) + Lang.tr(modelData.label)
+                color: done ? Theme.accent : (failed ? Theme.danger : Theme.muted)
                 font.pixelSize: 12; font.family: Theme.font
             }
         }
-        Text { visible: hud.st && hud.st.alarm; anchors.right: parent.right; text: Lang.tr("⚠ ALARM"); color: Theme.danger; font.pixelSize: 16; font.bold: true; font.family: Theme.font
-               SequentialAnimation on opacity { loops: Animation.Infinite; running: hud.st && hud.st.alarm; NumberAnimation { to: 0.3; duration: 300 } NumberAnimation { to: 1; duration: 300 } } }
+        Text { visible: hud.cur() && hud.cur().alarm; anchors.right: parent.right; text: Lang.tr("⚠ ALARM"); color: Theme.danger; font.pixelSize: 16; font.bold: true; font.family: Theme.font
+               SequentialAnimation on opacity { loops: Animation.Infinite; running: hud.cur() && hud.cur().alarm; NumberAnimation { to: 0.3; duration: 300 } NumberAnimation { to: 1; duration: 300 } } }
     }
 
     // ---- detection markers over guards / witnesses / cameras ----
     Repeater {
-        model: { hud.stateVersion; return hud.st ? hud.st.humans.length : 0 }
+        model: { hud.stateVersion; return hud.cur() ? hud.cur().humans.length : 0 }
         delegate: Item {
             required property int index
             // the sim mutates its objects in place: every binding below also reads stateVersion to refresh
-            readonly property var h: { hud.stateVersion; return hud.st.humans[index] }
+            readonly property var h: { hud.stateVersion; return hud.cur().humans[index] }
             readonly property real meter: { hud.stateVersion; return h ? h.meter : 0 }
             readonly property string hstate: { hud.stateVersion; return h ? h.state : "" }
             readonly property point p: { hud.stateVersion; return hud.level && h ? hud.pos(h.x, h.z, 2.2) : Qt.point(0, 0) }
@@ -123,10 +128,10 @@ Item {
         }
     }
     Repeater {
-        model: { hud.stateVersion; return hud.st ? hud.st.cameras.length : 0 }
+        model: { hud.stateVersion; return hud.cur() ? hud.cur().cameras.length : 0 }
         delegate: Item {
             required property int index
-            readonly property var c: hud.st.cameras[index]
+            readonly property var c: hud.cur().cameras[index]
             readonly property real meter: { hud.stateVersion; return c ? c.meter : 0 }
             readonly property point p: { hud.stateVersion; return hud.level && c ? hud.pos(c.x, c.z, c.mountHeight + 0.3) : Qt.point(0, 0) }
             visible: meter > 0.02
@@ -137,10 +142,10 @@ Item {
     }
     // bite progress over the biting zombie
     Repeater {
-        model: { hud.stateVersion; return hud.st ? hud.st.squad.length : 0 }
+        model: { hud.stateVersion; return hud.cur() ? hud.cur().squad.length : 0 }
         delegate: Item {
             required property int index
-            readonly property var zb: { hud.stateVersion; return hud.st.squad[index] }
+            readonly property var zb: { hud.stateVersion; return hud.cur().squad[index] }
             readonly property real progress: { hud.stateVersion; return zb && zb.bite ? 1 - zb.bite.left / zb.bite.total : -1 }
             readonly property point p: { hud.stateVersion; return hud.level && zb ? hud.pos(zb.x, zb.z, 2.0) : Qt.point(0, 0) }
             visible: progress >= 0
@@ -172,17 +177,17 @@ Item {
     }
     // ---- message / tutorial toast ----
     Rectangle {
-        visible: (hud.st && hud.st.message) || (hud.toast !== "" && hud.st && hud.st.elapsed < hud.toastUntil)
+        visible: (hud.cur() && hud.cur().message) || (hud.toast !== "" && hud.cur() && hud.cur().elapsed < hud.toastUntil)
         anchors.horizontalCenter: parent.horizontalCenter; y: hud.compact ? 70 : 120
         width: Math.min(parent.width - 80, toastText.implicitWidth + 40); height: toastText.implicitHeight + 22; radius: 10
-        color: Qt.rgba(0.1, 0.12, 0.16, 0.9); border.color: hud.st && hud.st.message ? Theme.accent2 : Theme.info; border.width: 2
+        color: Qt.rgba(0.1, 0.12, 0.16, 0.9); border.color: hud.cur() && hud.cur().message ? Theme.accent2 : Theme.info; border.width: 2
         Text { id: toastText; anchors.centerIn: parent; width: parent.width - 30; wrapMode: Text.WordWrap; horizontalAlignment: Text.AlignHCenter
-               text: hud.st && hud.st.message ? hud.trLine(hud.st.message) : hud.trLine({ fmt: hud.toastFmt, args: hud.toastArgs, text: hud.toast }); color: Theme.text; font.pixelSize: 15; font.family: Theme.font }
+               text: hud.cur() && hud.cur().message ? hud.trLine(hud.cur().message) : hud.trLine({ fmt: hud.toastFmt, args: hud.toastArgs, text: hud.toast }); color: Theme.text; font.pixelSize: 15; font.family: Theme.font }
     }
     // ---- flashes ----
     Rectangle {
         anchors.fill: parent
-        visible: hud.flash !== "" && hud.st && hud.st.elapsed < hud.flashUntil
+        visible: hud.flash !== "" && hud.cur() && hud.cur().elapsed < hud.flashUntil
         color: hud.flash === "caught" ? Qt.rgba(0.8, 0.1, 0.1, 0.35) : Qt.rgba(0.3, 0.7, 1, 0.12)
         Text { anchors.centerIn: parent; text: hud.flash === "caught" ? Lang.tr("CAUGHT!") : Lang.tr("CHECKPOINT"); color: "#fff"; font.pixelSize: hud.flash === "caught" ? 64 : 34; font.bold: true; font.family: Theme.font; style: Text.Outline; styleColor: "#000" }
         Text { anchors.centerIn: parent; anchors.verticalCenterOffset: 50; visible: hud.flash === "caught"; text: Lang.tr("Back to the last checkpoint..."); color: "#fff"; font.pixelSize: 18; font.family: Theme.font }

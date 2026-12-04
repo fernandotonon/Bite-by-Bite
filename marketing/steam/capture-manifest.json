@@ -1,0 +1,98 @@
+{
+  "exported_at_utc": "2026-12-04T18:58:52.077648+00:00",
+  "mission": "hospital_night_shift",
+  "squad": [
+    "standard"
+  ],
+  "fps": 60,
+  "raw_frames": 5627,
+  "raw_duration_seconds": 93.783,
+  "trailer_segments_seconds": [
+    [
+      0.5,
+      3.5
+    ],
+    [
+      3.6,
+      5.8
+    ],
+    [
+      6.6,
+      9.6
+    ],
+    [
+      10.6,
+      12.6
+    ],
+    [
+      13.0,
+      16.2
+    ],
+    [
+      18.3,
+      38.0
+    ],
+    [
+      64.7,
+      93.7
+    ]
+  ],
+  "short_segments_seconds": [
+    [
+      25.5,
+      29.5
+    ],
+    [
+      74.0,
+      89.0
+    ]
+  ],
+  "media": {
+    "bite-by-bite-gameplay-compact.gif": {
+      "bytes": 3277985,
+      "sha256": "e30e754258f308254fc620dd05064a10121d2b189a6f035781cbd9c2034db64f",
+      "width": 480,
+      "height": 270,
+      "frames": 152,
+      "duration_seconds": 19.01
+    },
+    "bite-by-bite-gameplay-master.mp4": {
+      "bytes": 39705822,
+      "sha256": "420754fbc39bd28d50bd9ca0264e06183e476def8aeaeb51903c477fdd0e7313",
+      "width": 1920,
+      "height": 1080,
+      "frames": 5627,
+      "duration_seconds": 93.783
+    },
+    "bite-by-bite-gameplay-poster.jpg": {
+      "bytes": 206325,
+      "sha256": "57e9bf6b6181403153b0fe3ab50fa72460452e1adc36810ed90cda2733fbb9ae",
+      "width": 1920,
+      "height": 1080
+    },
+    "bite-by-bite-gameplay-short.mp4": {
+      "bytes": 5411655,
+      "sha256": "c00674f9996a3c3eac7780659358da8a9420d1e206a90bcf292326bcf22e53bd",
+      "width": 1280,
+      "height": 720,
+      "frames": 570,
+      "duration_seconds": 19.0
+    },
+    "bite-by-bite-gameplay.gif": {
+      "bytes": 8979748,
+      "sha256": "a09f28c44d77b1c3122a8a6b8903c968676b48b51fa25b4cc5389d1bc7de5c43",
+      "width": 800,
+      "height": 450,
+      "frames": 190,
+      "duration_seconds": 19.0
+    },
+    "bite-by-bite-gameplay.mp4": {
+      "bytes": 51566892,
+      "sha256": "7f4baf8bcb7369d0cf98173ee4ddae0fed34286c30bb7c19adac1a531c13c963",
+      "width": 1920,
+      "height": 1080,
+      "frames": 3726,
+      "duration_seconds": 62.1
+    }
+  }
+}

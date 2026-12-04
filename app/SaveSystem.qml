@@ -21,8 +21,9 @@ Item {
         if (store) return store
         if (bridges.status === Loader.Ready && bridges.item) store = bridges.item.store
         else {
-            // --autotest runs keep their own store so headless checks never touch real progress
-            var name = Qt.application.arguments.indexOf("--autotest") >= 0 ? "BiteByBiteAutotest" : "BiteByBite"
+            // --autotest and --steam-capture runs keep their own store so they never touch real progress
+            var args = Qt.application.arguments
+            var name = args.indexOf("--autotest") >= 0 ? "BiteByBiteAutotest" : args.indexOf("--steam-capture") >= 0 ? "BiteByBiteCapture" : "BiteByBite"
             try { store = Qt.createQmlObject('import Clayground.Storage; KeyValueStore { name: "' + name + '" }', save, "KeyValueStore") }
             catch (e) { console.warn("SaveSystem: no storage backend, progress will not persist", e); store = memoryStore }
         }
