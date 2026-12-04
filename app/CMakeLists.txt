@@ -1,21 +1,37 @@
 # Application target, declared through Clayground's clay_app() helper (entry point: Main.qml).
 include(clayapp)
 
-# Runtime assets (balsam output under assets/runtime, audio) live outside app/; each file gets an alias
-# that keeps the "../assets/..." path Qt.resolvedUrl() expects from the app directory.
+# Small resources stay in the QML module qrc. The balsam runtime tree is large and makes
+# single-pass `rcc` segfault when embedded as C++; it goes through qt_add_big_resources instead.
 file(GLOB_RECURSE BITE_RUNTIME_ASSETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/assets/runtime/*")
+# Buildings only appear in the menus, as baked turntable frames (scripts/bake-turntables.py): their
+# models (~300 MB) stay in the source tree for re-baking but are not shipped.
+list(FILTER BITE_RUNTIME_ASSETS EXCLUDE REGEX "/assets/runtime/[a-z_]+_building/")
+file(GLOB_RECURSE BITE_TURNTABLE_ASSETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/assets/turntables/*.png")
+list(APPEND BITE_RUNTIME_ASSETS ${BITE_TURNTABLE_ASSETS})
 file(GLOB BITE_AUDIO_ASSETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/assets/audio/*.wav")
 file(GLOB BITE_UI_ASSETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/assets/ui/*.png")
 file(GLOB BITE_FONT_ASSETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/assets/fonts/*.ttf")
+
 set(BITE_RES_FILES ${BITE_AUDIO_ASSETS} ${BITE_UI_ASSETS} ${BITE_FONT_ASSETS})
-if(NOT EMSCRIPTEN)
-    list(APPEND BITE_RES_FILES ${BITE_RUNTIME_ASSETS})
-endif()
 list(FILTER BITE_RES_FILES EXCLUDE REGEX "\\.DS_Store$")
 foreach(_f IN LISTS BITE_RES_FILES)
     file(RELATIVE_PATH _rel "${CMAKE_SOURCE_DIR}" "${_f}")
     set_source_files_properties("${_f}" PROPERTIES QT_RESOURCE_ALIAS "${_rel}")
 endforeach()
+
+# Build a .qrc for runtime meshes/textures and turntable frames (desktop only; wasm ships files via deploy/).
+set(BITE_RUNTIME_QRC "${CMAKE_CURRENT_BINARY_DIR}/bite_runtime.qrc")
+if(NOT EMSCRIPTEN)
+    set(_qrc_body "<!DOCTYPE RCC>\n<RCC version=\"1.0\">\n<qresource prefix=\"/\">\n")
+    list(FILTER BITE_RUNTIME_ASSETS EXCLUDE REGEX "\\.DS_Store$")
+    foreach(_f IN LISTS BITE_RUNTIME_ASSETS)
+        file(RELATIVE_PATH _rel "${CMAKE_SOURCE_DIR}" "${_f}")
+        string(APPEND _qrc_body "  <file alias=\"${_rel}\">${_f}</file>\n")
+    endforeach()
+    string(APPEND _qrc_body "</qresource>\n</RCC>\n")
+    file(WRITE "${BITE_RUNTIME_QRC}" "${_qrc_body}")
+endif()
 
 file(GLOB BITE_QML_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/*.qml")
 file(GLOB BITE_JS_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/scripts/*.js" "${CMAKE_CURRENT_SOURCE_DIR}/config/*.js" "${CMAKE_CURRENT_SOURCE_DIR}/i18n/*.js")
@@ -65,6 +81,12 @@ clay_app(bite_by_bite
 
 # the generated QML type registration includes <gamepadbridge.h> etc. by bare name
 target_include_directories(bite_by_bite PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+
+if(NOT EMSCRIPTEN)
+    qt_add_big_resources(BITE_RUNTIME_RCC "${BITE_RUNTIME_QRC}")
+    target_sources(bite_by_bite PRIVATE ${BITE_RUNTIME_RCC})
+endif()
+
 if(APPLE AND NOT IOS)
     target_link_libraries(bite_by_bite PRIVATE "-framework GameController" "-framework Foundation")
 endif()

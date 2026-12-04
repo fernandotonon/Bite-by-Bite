@@ -8,7 +8,8 @@ var tuning = {
     biteRange: 1.1,
     biteBehindBonus: 0.5,           // bites from behind the human's facing take this fraction of the time
     followDistance: 1.4,            // followers stop this far from the leader
-    followCatchUp: 1.25,            // followers move at leader speed * this when far behind
+    squadSpacing: 0.65,             // squad members keep this far apart (centre to centre); queued followers add it per rank
+    followGain: 1.5,                // follower speed = leader speed + gain * (gap - followDistance) m/s
 
     // detection: guards and cameras fill a meter per zombie; at 1 the guard is alert (camera: alarm)
     detectFillNear: 1.6,            // per second when the zombie is within 30 % of the view range

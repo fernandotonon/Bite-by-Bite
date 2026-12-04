@@ -14,3 +14,4 @@ assets/qtmesh-projects/
 docs/screenshots/*.tmp.png
 deploy/
 browser-check.png
+__pycache__/

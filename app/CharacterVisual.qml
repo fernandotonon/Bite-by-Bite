@@ -22,7 +22,12 @@ Node {
     property bool useModels: true
     property real simTime: 0
     property real seed: 0
-    readonly property string clip: biting ? "Bite" : (moving ? (running ? "Run" : "Walk") : "Idle")
+    // the sim can report a one-tick stop (blocked step, path waypoint): hold the walk/run clip briefly
+    // so the rig does not restart its cycle and visibly tremble
+    property real stoppedAt: -10
+    onMovingChanged: if (!moving) stoppedAt = simTime
+    readonly property bool animMoving: moving || simTime - stoppedAt < 0.25
+    readonly property string clip: biting ? "Bite" : (animMoving ? (running ? "Run" : "Walk") : "Idle")
     visible: !hidden
 
     eulerRotation.y: heading

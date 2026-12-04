@@ -38,7 +38,7 @@ Item {
     }
     Panel {
         anchors.right: parent.right; anchors.rightMargin: 40; y: 110; width: parent.width - Math.min(560, parent.width * 0.46) - 110; height: parent.height - 170
-        CharacterStage { x: 16; y: 12; width: parent.width - 32; height: 150; assetId: screen.mission.location || ""; modelHeight: 3.2; reducedFx: game && game.reducedFx; visible: !!screen.mission.location }
+        TurntableImage { x: 16; y: 12; width: parent.width - 32; height: 136; assetId: screen.mission.location || ""; visible: !!screen.mission.location }
         Column {
             x: 22; y: 170; width: parent.width - 44; spacing: 8
             Row {

@@ -1,4 +1,4 @@
-// Mission briefing: objective, known hazards, squad limit, suggested abilities, capture target and challenges.
+// Mission briefing: the mission's building on a turntable, objective, known hazards, squad limit, suggested abilities, capture target and challenges.
 import QtQuick
 import "config/characters.js" as Characters
 
@@ -31,8 +31,15 @@ Item {
         }
         Panel {
             width: (screen.width - 100) / 2; height: screen.height - 210
+            // the mission's building turning (baked frames, like the mission select)
+            TurntableImage {
+                id: building
+                x: 16; y: 12; width: parent.width - 32; height: visible ? Math.min(150, parent.height * 0.3) : 0
+                visible: !!(screen.mission && screen.mission.location)
+                assetId: screen.mission && screen.mission.location ? screen.mission.location : ""
+            }
             Column {
-                x: 22; y: 22; width: parent.width - 44; spacing: 12
+                x: 22; y: building.visible ? building.y + building.height + 8 : 22; width: parent.width - 44; spacing: 12
                 Text { text: Lang.tr("SUGGESTED ABILITIES (guidance, not required)"); color: Theme.accent2; font.pixelSize: 12; font.bold: true; font.family: Theme.font }
                 Repeater { model: mission ? mission.briefing.suggested : []; delegate: Text { required property var modelData; text: "• " + Lang.tr(modelData); color: Theme.text; font.pixelSize: 15; font.family: Theme.font } }
                 Text { text: Lang.tr("CAPTURE TARGET (optional)"); color: Theme.accent; font.pixelSize: 12; font.bold: true; font.family: Theme.font }

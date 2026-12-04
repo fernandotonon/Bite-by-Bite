@@ -64,6 +64,28 @@ FORCE=1 scripts/import-all.sh guard                 # re-import after rigging
 qtmesh turntable assets/exported/radio/radio.glb -o radio.png --frames 4 --size 320x320   # quick look
 ```
 
+## Buildings and menu art (2026-12)
+
+The seven `*_building` models only appear in menus, and they are not shipped as models:
+
+```bash
+TEXSIZE=8192 PRESET=fast TRIS=0 TEX_RES=1024 scripts/generate-models.sh lab_building   # max quality (mall: no TEX_RES)
+python3 scripts/compact-glb.py assets/exported/lab_building/lab_building.glb           # 10k PNG maps -> 4096 JPEG (git: < 100 MB)
+python3 scripts/resize-textures.py assets/exported/lab_building 2048                     # loose maps
+FORCE=1 scripts/import-all.sh lab_building                                               # runtime maps capped at 4096
+python3 scripts/bake-turntables.py lab_building      # menu frames: assets/turntables/<id>/NNN.png
+scripts/render-portraits.sh brute                     # Horde Deck card portrait: assets/ui/portrait_<id>.png
+```
+
+* Menus (title, mission select, briefing) play `assets/turntables/<id>/` with `TurntableImage.qml`:
+  144 frames, hard steps at 24 fps (a 6 s turn), like Ironfang's loading-screen turntable. A slow
+  cross-faded turn looked like a morph. Re-bake after regenerating a building.
+* `app/CMakeLists.txt` and `scripts/build-wasm.sh` leave `assets/runtime/*_building` out of the
+  build; the runtime copies stay in git as the bake source.
+* clayrender captures opaque pixels, so turntables and portraits are rendered on black and on white
+  and the alpha is recovered from the difference. Nothing else may render meanwhile (TRELLIS runs
+  get killed).
+
 ## Placeholders
 
 * `electrician_human` - no concept image; `assets.js` aliases the zombie electrician model with a skin tint.

@@ -57,6 +57,8 @@ cp "$BUILD_DIR"/bin/$APP.{js,wasm} "$BUILD_DIR"/bin/qtloader.js "$DEPLOY_DIR/"
 # preloaded by Qt's loader into the in-memory filesystem (/game/assets/...).
 mkdir -p "$DEPLOY_DIR/assets"
 [ -d assets/runtime ] && cp -R assets/runtime "$DEPLOY_DIR/assets/"
+rm -rf "$DEPLOY_DIR"/assets/runtime/*_building        # menus show baked turntable frames instead
+[ -d assets/turntables ] && cp -R assets/turntables "$DEPLOY_DIR/assets/"
 find "$DEPLOY_DIR/assets" -name .DS_Store -delete 2>/dev/null || true
 python3 scripts/web-optimize-assets.py "$DEPLOY_DIR/assets" --characters zombie_standard,zombie_janitor,zombie_electrician,zombie_brute,guard,nurse
 python3 scripts/make-web-pack.py "$DEPLOY_DIR"

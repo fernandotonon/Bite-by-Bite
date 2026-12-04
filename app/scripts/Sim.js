@@ -256,7 +256,7 @@ function createSim(defs) {
     function stepActive(dt) {
         var zb = active(), ch = charOf(zb)
         var hoarse = S.time < (zb.hoarseUntil || 0)
-        zb.moving = false; zb.running = false; zb.sneaking = input.sneak && !hoarse; zb.pushing = false
+        zb.moving = false; zb.running = false; zb.sneaking = input.sneak && !hoarse; zb.pushing = false; zb.speed = 0   // speed: followers pace themselves on it
         if (zb.bite || zb.traversing) return
         if (S.time < zb.stunUntil) return
         var mx = input.x, mz = input.z, len = Math.hypot(mx, mz)
@@ -302,23 +302,70 @@ function createSim(defs) {
 
     function stepFollowers(dt) {
         var leader = active()
-        for (var i = 0; i < S.squad.length; i++) {
-            var zb = S.squad[i]
-            if (zb === leader) continue
+        // queue: the k-th nearest follower keeps followDistance + k * spacing from the leader, so a crowd
+        // settles in a line / cluster instead of every follower pushing for the same spot. Ranking by
+        // distance with a small bias for the previous rank keeps two equal followers from swapping.
+        var spacing = T.squadSpacing || 0.65
+        var order = S.squad.filter(function (z) { return z !== leader })
+        order.sort(function (a, b) {
+            return (dist(a.x, a.z, leader.x, leader.z) + 0.25 * (a.rank || 0)) - (dist(b.x, b.z, leader.x, leader.z) + 0.25 * (b.rank || 0))
+        })
+        var rank = 0, leaderExit = !!zoneAt(leader.x, leader.z, "exit")
+        for (var i = 0; i < order.length; i++) {
+            var zb = order[i]
             zb.running = false; zb.sneaking = leader.sneaking; zb.moving = false
             if (zb.mode !== "follow" || zb.hidden || S.time < zb.stunUntil || zb.bite || zb.traversing) continue
-            var d = dist(zb.x, zb.z, leader.x, leader.z)
-            if (d < T.followDistance) { zb.path = []; continue }
+            zb.rank = rank++
+            var d = dist(zb.x, zb.z, leader.x, leader.z), ch = charOf(zb)
+            // the exit needs the whole squad inside: while the leader waits in an exit zone, followers
+            // still outside it drop their queue spot and come all the way in (separation keeps them apart)
+            var target = T.followDistance
+            if (leaderExit && !zoneAt(zb.x, zb.z, "exit")) target = spacing
+            else d -= zb.rank * spacing
+            // Speed follows the gap: leader speed plus a pull towards followDistance. Behind a walking
+            // leader the follower settles at the leader's pace and keeps walking; stopping at the line
+            // and catching up at 1.25x made it stop/start every tick (Walk/Idle clip flicker).
+            var gap = d - target
+            var speed = (leader.speed || 0) + gap * (T.followGain || 1.5)
+            if (!(leader.speed > 0) && gap > 0) speed = Math.max(speed, ch.speed.walk * 0.7)   // close in at a real walk, not a slide
+            if (d > 4) speed = Math.max(speed, ch.speed.run)
+            speed = Math.min(speed, ch.speed.run)
+            if (leader.sneaking) speed = Math.min(speed, ch.speed.sneak)
+            if (speed < (zb.moved ? 0.12 : 0.3) || (gap < 0 && !(leader.speed > 0))) { zb.path = []; zb.moved = false; continue }
             if (!zb.path || !zb.path.length || S.time - (zb.pathAt || -1) > 0.5) { zb.path = findPath(zb.x, zb.z, leader.x, leader.z); zb.pathAt = S.time }
-            var ch = charOf(zb), base = leader.speed > 0 ? Math.min(leader.speed * T.followCatchUp, ch.speed.run) : ch.speed.walk
-            if (leader.sneaking) base = Math.min(base, ch.speed.sneak)
-            var speed = d > 4 ? Math.max(base, ch.speed.run) : base
             var was = { x: zb.x, z: zb.z }
-            followPath(zb, speed, dt, T.zombieRadius)
+            // the path ends where the leader was at the last replan: when it runs out first, replan at
+            // once instead of standing still for a tick
+            if (followPath(zb, speed, dt, T.zombieRadius) && dist(was.x, was.z, zb.x, zb.z) <= 1e-5) {
+                zb.path = findPath(zb.x, zb.z, leader.x, leader.z); zb.pathAt = S.time
+                followPath(zb, speed, dt, T.zombieRadius)
+            }
             zb.moving = dist(was.x, was.z, zb.x, zb.z) > 1e-5
-            zb.running = speed > ch.speed.walk + 0.01
+            zb.moved = zb.moving
+            // hysteresis so a follower pacing a walking leader does not flip between Walk and Run
+            zb.wasRunning = speed > ch.speed.walk * (zb.wasRunning ? 1.05 : 1.25)
+            zb.running = zb.wasRunning
             zb.speed = zb.moving ? speed : 0
             if (zb.moving && !leader.sneaking) { var nr = zb.running ? ch.noise.run : ch.noise.walk; if (ch.traits && ch.traits.quiet) nr *= 0.5; if (nr > 0 && S.time - zb.lastNoise > 0.6) { addNoise(zb.x, zb.z, nr * T.hearRange, "steps", zb.id); zb.lastNoise = S.time } }
+        }
+    }
+    // squad members keep apart: overlapping pairs are pushed out along the line between them (through
+    // moveCircle, so never into walls). The controlled zombie is never pushed - it shoves followers
+    // aside instead of being blocked by them in a corridor.
+    function separateSquad() {
+        var leader = active(), minD = T.squadSpacing || 0.65
+        for (var pass = 0; pass < 2; pass++) {
+            for (var i = 0; i < S.squad.length; i++) for (var j = i + 1; j < S.squad.length; j++) {
+                var a = S.squad[i], b = S.squad[j]
+                if (a.hidden || b.hidden || a.traversing || b.traversing) continue
+                var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz)
+                if (d >= minD) continue
+                var push = minD - d
+                if (d < 1e-4) { dx = Math.cos(i + j); dz = Math.sin(i + j) } else { dx /= d; dz /= d }   // exactly stacked: any direction
+                var wa = a === leader ? 0 : (b === leader ? 1 : 0.5), wb = 1 - wa
+                if (wa > 0) moveCircle(a, -dx * push * wa, -dz * push * wa, T.zombieRadius)
+                if (wb > 0) moveCircle(b, dx * push * wb, dz * push * wb, T.zombieRadius)
+            }
         }
     }
     function unhide(zb) {   // step back out to where the zombie stood before hiding: the hiding spot itself blocks movement
@@ -898,6 +945,7 @@ function createSim(defs) {
         S.time += dt
         stepActive(dt)
         stepFollowers(dt)
+        separateSquad()
         for (var i = 0; i < S.squad.length; i++) {
             var zb = S.squad[i]
             if (zb.bite) { zb.bite.left -= dt; if (zb.bite.left <= 0) finishBite(zb) }

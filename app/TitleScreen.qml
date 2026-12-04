@@ -1,4 +1,4 @@
-// Main menu with a slowly turning hospital diorama behind the logo.
+// Main menu with the hospital turning (baked turntable frames) behind the logo.
 import QtQuick
 import QtQuick3D
 import Clayground.Canvas3D
@@ -49,21 +49,28 @@ Item {
     }
 
     Rectangle { anchors.fill: parent; color: Theme.bg }
-    View3D {
-        anchors.fill: parent
-        environment: SceneEnvironment { clearColor: Theme.bg; backgroundMode: SceneEnvironment.Color; antialiasingMode: game && game.reducedFx ? SceneEnvironment.NoAA : SceneEnvironment.MSAA }
-        PerspectiveCamera { position: Qt.vector3d(0, 700, 1500); eulerRotation.x: -26; fieldOfView: 30 }
-        DirectionalLight { eulerRotation: Qt.vector3d(-45, -30, 0); brightness: 1.1; castsShadow: !(game && game.reducedFx) }
-        DirectionalLight { eulerRotation: Qt.vector3d(-20, 150, 0); brightness: 0.4; color: "#b8c8ff" }
-        Box3D { y: -6; width: 1600; height: 6; depth: 1200; color: "#26303c"; useToonShading: true; showEdges: false }
-        Node {
-            x: 120
-            NumberAnimation on eulerRotation.y { from: 0; to: 360; duration: 60000; loops: Animation.Infinite }
-            PropVisual { assetId: "hospital_building"; height: 4.2; visible: wantsModel }
-        }
-        Node { x: -420; z: 150; eulerRotation.y: 25; PropVisual { assetId: "zombie_standard"; height: 1.9 } }
-        Node { x: -300; z: 260; eulerRotation.y: -15; PropVisual { assetId: "zombie_brute"; height: 2.1 } }
+
+    // the hospital turning behind the menu: baked frames, not the model (see TurntableImage.qml)
+    TurntableImage {
+        anchors.right: parent.right; anchors.rightMargin: parent.width * 0.03
+        anchors.verticalCenter: parent.verticalCenter; anchors.verticalCenterOffset: -parent.height * 0.05
+        width: parent.width * 0.58; height: parent.height * 0.62
+        assetId: "hospital_building"
     }
+
+    // Accent zombies beside the turntable (static poses in a light View3D overlay).
+    View3D {
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        width: parent.width * 0.35
+        height: parent.height * 0.45
+        environment: SceneEnvironment { clearColor: "transparent"; backgroundMode: SceneEnvironment.Transparent; antialiasingMode: game && game.reducedFx ? SceneEnvironment.NoAA : SceneEnvironment.MSAA }
+        PerspectiveCamera { position: Qt.vector3d(0, 280, 700); eulerRotation.x: -18; fieldOfView: 30 }
+        DirectionalLight { eulerRotation: Qt.vector3d(-45, -30, 0); brightness: 1.0; castsShadow: false }
+        Node { x: -80; z: 40; eulerRotation.y: 25; PropVisual { assetId: "zombie_standard"; height: 1.9 } }
+        Node { x: 90; z: -20; eulerRotation.y: -15; PropVisual { assetId: "zombie_brute"; height: 2.1 } }
+    }
+
     Rectangle { anchors.fill: parent; gradient: Gradient { orientation: Gradient.Horizontal; GradientStop { position: 0; color: Qt.rgba(0.08, 0.1, 0.13, 0.92) } GradientStop { position: 0.55; color: Qt.rgba(0.08, 0.1, 0.13, 0.0) } } }
 
     Column {
