@@ -9,45 +9,46 @@ Node {
     signal clipFinished(string name)
 
     // Resources
+    property url textureData: "maps/textureData.png"
+    property url textureData7: "maps/textureData7.png"
+    property url textureData9: "maps/textureData9.png"
     Texture {
-        id: qtmesh_gen3d_1_1790419046418_diffuse_png_texture
-        objectName: "qtmesh_gen3d_1_1790419046418_diffuse.png"
+        id: _0_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790419046418_diffuse.png"
+        source: node.textureData
     }
     Texture {
-        id: qtmesh_gen3d_1_1790419046418_roughness_png_texture
-        objectName: "qtmesh_gen3d_1_1790419046418_roughness.png"
+        id: _1_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790419046418_roughness.png"
+        source: node.textureData7
     }
     Texture {
-        id: qtmesh_gen3d_1_1790419046418_normal_png_texture
-        objectName: "qtmesh_gen3d_1_1790419046418_normal.png"
+        id: _2_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790419046418_normal.png"
+        source: node.textureData9
     }
     PrincipledMaterial {
-        id: qtmesh_gen3d_1_1790419046418_mesh_mat_material
-        objectName: "qtmesh_gen3d_1_1790419046418_mesh_mat"
-        baseColorMap: qtmesh_gen3d_1_1790419046418_diffuse_png_texture
-        metalnessMap: qtmesh_gen3d_1_1790419046418_roughness_png_texture
-        roughnessMap: qtmesh_gen3d_1_1790419046418_roughness_png_texture
+        id: qtmesh_gen3d_1_1796182810736_mesh_mat_material
+        objectName: "qtmesh_gen3d_1_1796182810736_mesh_mat"
+        baseColorMap: _0_texture
+        metalnessMap: _1_texture
+        roughnessMap: _1_texture
+        metalness: 1
         roughness: 1
-        normalMap: qtmesh_gen3d_1_1790419046418_normal_png_texture
+        normalMap: _2_texture
         alphaMode: PrincipledMaterial.Opaque
     }
 
     // Nodes:
     Model {
-        id: qtmesh_gen3d_1_1790419046418
-        objectName: "qtmesh_gen3d_1_1790419046418"
+        id: qtmesh_gen3d_1_1796182810736
+        objectName: "qtmesh_gen3d_1_1796182810736"
         source: "meshes/meshes_0__mesh.mesh"
         materials: [
-            qtmesh_gen3d_1_1790419046418_mesh_mat_material
+            qtmesh_gen3d_1_1796182810736_mesh_mat_material
         ]
     }
 

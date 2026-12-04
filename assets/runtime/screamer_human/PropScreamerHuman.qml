@@ -7,39 +7,40 @@ Node {
     id: node
     // --- game runtime API (added by scripts/import-runtime.py) ---
     property string clip: "Idle"
-    readonly property var clips: ["Bite", "Idle", "Run", "Walk"]
+    readonly property var clips: ["Idle", "Walk", "Run", "Bite"]
     signal clipFinished(string name)
 
     // Resources
+    property url textureData: "maps/textureData.png"
+    property url textureData61: "maps/textureData61.png"
+    property url textureData63: "maps/textureData63.png"
     Texture {
-        id: qtmesh_gen3d_1_1790477819924_diffuse_png_texture
-        objectName: "qtmesh_gen3d_1_1790477819924_diffuse.png"
+        id: _0_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790477819924_diffuse.png"
+        source: node.textureData
     }
     Texture {
-        id: qtmesh_gen3d_1_1790477819924_roughness_png_texture
-        objectName: "qtmesh_gen3d_1_1790477819924_roughness.png"
+        id: _1_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790477819924_roughness.png"
+        source: node.textureData61
     }
     Texture {
-        id: qtmesh_gen3d_1_1790477819924_normal_png_texture
-        objectName: "qtmesh_gen3d_1_1790477819924_normal.png"
+        id: _2_texture
         generateMipmaps: true
         mipFilter: Texture.Linear
-        source: "maps/qtmesh_gen3d_1_1790477819924_normal.png"
+        source: node.textureData63
     }
     PrincipledMaterial {
-        id: qtmesh_gen3d_1_1790477819924_mesh_mat_material
-        objectName: "qtmesh_gen3d_1_1790477819924_mesh_mat"
-        baseColorMap: qtmesh_gen3d_1_1790477819924_diffuse_png_texture
-        metalnessMap: qtmesh_gen3d_1_1790477819924_roughness_png_texture
-        roughnessMap: qtmesh_gen3d_1_1790477819924_roughness_png_texture
+        id: qtmesh_gen3d_1_1796185961931_mesh_mat_material
+        objectName: "qtmesh_gen3d_1_1796185961931_mesh_mat"
+        baseColorMap: _0_texture
+        metalnessMap: _1_texture
+        roughnessMap: _1_texture
+        metalness: 1
         roughness: 1
-        normalMap: qtmesh_gen3d_1_1790477819924_normal_png_texture
+        normalMap: _2_texture
         alphaMode: PrincipledMaterial.Opaque
     }
     Skin {
@@ -49,27 +50,26 @@ Node {
             spine,
             spine1,
             spine2,
+            leftShoulder,
             leftArm,
-            rightArm,
             leftForeArm,
-            rightForeArm,
             leftHand,
-            rightHand,
-            joint_9,
-            joint_28,
-            leftUpLeg,
-            rightUpLeg,
             joint_10,
             joint_13,
             joint_16,
             joint_19,
             joint_22,
+            rightShoulder,
+            rightArm,
+            rightForeArm,
+            rightHand,
             joint_29,
-            joint_32,
             joint_35,
             joint_38,
             joint_41,
+            leftUpLeg,
             leftLeg,
+            rightUpLeg,
             rightLeg,
             neck,
             joint_11,
@@ -78,7 +78,7 @@ Node {
             joint_20,
             joint_23,
             joint_30,
-            joint_33,
+            joint_32,
             joint_36,
             joint_39,
             joint_42,
@@ -91,7 +91,7 @@ Node {
             joint_21,
             joint_24,
             joint_31,
-            joint_34,
+            joint_33,
             joint_37,
             joint_40,
             joint_43,
@@ -99,182 +99,181 @@ Node {
             joint_51
         ]
         inverseBindPoses: [
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.0677795, 0, 0, 1, 0.00414314, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.114818, 0, 0, 1, 0.000223298, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.165776, 0, 0, 1, -0.00761639, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.224573, 0, 0, 1, -0.0115362, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.0294044, 0, 1, 0, -0.283371, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.0333131, 0, 1, 0, -0.283371, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.088202, 0, 1, 0, -0.252012, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.0921107, 0, 1, 0, -0.252012, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.217557, 0, 1, 0, -0.236333, 0, 0, 1, -0.0232958, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.221466, 0, 1, 0, -0.236333, 0, 0, 1, -0.0232958, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.38219, 0, 1, 0, -0.240253, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.386099, 0, 1, 0, -0.240253, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.0450838, 0, 1, 0, -0.0442605, 0, 0, 1, -0.00369655, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.0489925, 0, 1, 0, -0.0442605, 0, 0, 1, 0.000223298, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.39787, 0, 1, 0, -0.255932, 0, 0, 1, -0.0115362, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.437068, 0, 1, 0, -0.259852, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.440988, 0, 1, 0, -0.248092, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.440988, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.437068, 0, 1, 0, -0.220653, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.401778, 0, 1, 0, -0.255932, 0, 0, 1, -0.0115362, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.440977, 0, 1, 0, -0.259852, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.444897, 0, 1, 0, -0.248092, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.448816, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.440977, 0, 1, 0, -0.220653, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.0686028, 0, 1, 0, 0.19093, 0, 0, 1, -0.00369655, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.0725115, 0, 1, 0, 0.19093, 0, 0, 1, -0.00369655, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.29513, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.409629, 0, 1, 0, -0.267691, 0, 0, 1, -0.00761639, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.456667, 0, 1, 0, -0.263772, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.464507, 0, 1, 0, -0.248092, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.460587, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.452747, 0, 1, 0, -0.216734, 0, 0, 1, -0.0115362, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.413538, 0, 1, 0, -0.267691, 0, 0, 1, -0.00761639, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.460576, 0, 1, 0, -0.263772, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.468416, 0, 1, 0, -0.248092, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.464496, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.456656, 0, 1, 0, -0.216734, 0, 0, 1, -0.0115362, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.088202, 0, 1, 0, 0.422201, 0, 0, 1, -0.0311354, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.0921107, 0, 1, 0, 0.422201, 0, 0, 1, -0.0232958, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.00195435, 0, 1, 0, -0.322569, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.421389, 0, 1, 0, -0.283371, 0, 0, 1, 0.00414314, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.472347, 0, 1, 0, -0.263772, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.484106, 0, 1, 0, -0.244172, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.480186, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.464507, 0, 1, 0, -0.212814, 0, 0, 1, -0.00761639, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.425297, 0, 1, 0, -0.283371, 0, 0, 1, 0.00414314, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.476255, 0, 1, 0, -0.263772, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.488015, 0, 1, 0, -0.244172, 0, 0, 1, -0.0193759, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.484095, 0, 1, 0, -0.232413, 0, 0, 1, -0.0154561, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.468416, 0, 1, 0, -0.212814, 0, 0, 1, -0.00761639, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, 0.107801, 0, 1, 0, 0.473159, 0, 0, 1, 0.031582, 0, 0, 0, 1),
-            Qt.matrix4x4(1, 0, 0, -0.11171, 0, 1, 0, 0.473159, 0, 0, 1, 0.031582, 0, 0, 0, 1)
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.0716547, 0, 0, 1, 0.00335878, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.118753, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.169775, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.228647, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.0293183, 0, 1, 0, -0.283595, 0, 0, 1, -0.0162653, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.0921155, 0, 1, 0, -0.252196, 0, 0, 1, -0.0162653, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.221635, 0, 1, 0, -0.236497, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.390402, 0, 1, 0, -0.236497, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.410026, 0, 1, 0, -0.248272, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.449274, 0, 1, 0, -0.248272, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.449274, 0, 1, 0, -0.236497, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.449274, 0, 1, 0, -0.224723, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.445349, 0, 1, 0, -0.216873, 0, 0, 1, 0.00335878, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.0334788, 0, 1, 0, -0.283595, 0, 0, 1, -0.0162653, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.0962759, 0, 1, 0, -0.252196, 0, 0, 1, -0.0162653, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.225795, 0, 1, 0, -0.236497, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.394562, 0, 1, 0, -0.236497, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.414186, 0, 1, 0, -0.248272, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.453434, 0, 1, 0, -0.236497, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.453434, 0, 1, 0, -0.224723, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.44951, 0, 1, 0, -0.216873, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.0450176, 0, 1, 0, -0.0481058, 0, 0, 1, 0.00335878, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.0646417, 0, 1, 0, 0.187383, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.0491781, 0, 1, 0, -0.0481058, 0, 0, 1, 0.00335878, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.0688022, 0, 1, 0, 0.187383, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.295369, 0, 0, 1, -0.0162653, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.425725, 0, 1, 0, -0.260046, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.464973, 0, 1, 0, -0.248272, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.468898, 0, 1, 0, -0.236497, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.464973, 0, 1, 0, -0.224723, 0, 0, 1, 0.00335878, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.461049, 0, 1, 0, -0.212948, 0, 0, 1, 0.0072836, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.429886, 0, 1, 0, -0.260046, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.453434, 0, 1, 0, -0.248272, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.473059, 0, 1, 0, -0.236497, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.469134, 0, 1, 0, -0.224723, 0, 0, 1, -0.00841568, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.465209, 0, 1, 0, -0.212948, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.0921155, 0, 1, 0, 0.422873, 0, 0, 1, -0.024115, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.0962759, 0, 1, 0, 0.422873, 0, 0, 1, -0.0201901, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.00208022, 0, 1, 0, -0.322843, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.4375, 0, 1, 0, -0.27182, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.480673, 0, 1, 0, -0.248272, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.484597, 0, 1, 0, -0.236497, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.480673, 0, 1, 0, -0.224723, 0, 0, 1, 0.0072836, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.472823, 0, 1, 0, -0.209023, 0, 0, 1, 0.0112084, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.437735, 0, 1, 0, -0.27182, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.469134, 0, 1, 0, -0.248272, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.488758, 0, 1, 0, -0.236497, 0, 0, 1, -0.0123405, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.484833, 0, 1, 0, -0.224723, 0, 0, 1, -0.00056604, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.476983, 0, 1, 0, -0.209023, 0, 0, 1, -0.00449086, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, 0.11174, 0, 1, 0, 0.473895, 0, 0, 1, 0.0386822, 0, 0, 0, 1),
+            Qt.matrix4x4(1, 0, 0, -0.1159, 0, 1, 0, 0.473895, 0, 0, 1, 0.0386822, 0, 0, 0, 1)
         ]
     }
 
     // Nodes:
     Node {
-        id: a7
-        objectName: "a7"
+        id: node3_Idle
+        objectName: "3_Idle"
         Node {
-            id: screamer_human_trim
-            objectName: "screamer_human_trim"
+            id: trim
+            objectName: "trim"
             Node {
                 id: hips
                 objectName: "Hips"
-                position: Qt.vector3d(0.00195435, 0.0677795, -0.00414314)
+                position: Qt.vector3d(0.00208022, 0.0716547, -0.00335878)
                 Node {
                     id: spine
                     objectName: "Spine"
-                    position: Qt.vector3d(0, 0.0470381, 0.00391984)
+                    position: Qt.vector3d(0, 0.0470978, 0.00392482)
                     Node {
                         id: spine1
                         objectName: "Spine1"
-                        position: Qt.vector3d(0, 0.0509579, 0.00783968)
+                        position: Qt.vector3d(0, 0.0510226, 0.00784964)
                         Node {
                             id: spine2
                             objectName: "Spine2"
-                            position: Qt.vector3d(0, 0.0587976, 0.00391984)
+                            position: Qt.vector3d(0, 0.0588723, 0.00392482)
                             Node {
                                 id: neck
                                 objectName: "Neck"
-                                position: Qt.vector3d(0, 0.0705572, 0.00783969)
+                                position: Qt.vector3d(0, 0.0667219, 0.00392482)
                                 Node {
                                     id: head
                                     objectName: "Head"
-                                    position: Qt.vector3d(0, 0.0274389, -0.00391984)
+                                    position: Qt.vector3d(0, 0.0274737, -0.00392482)
                                 }
                             }
                             Node {
-                                id: leftArm
-                                objectName: "LeftArm"
-                                position: Qt.vector3d(-0.0313587, 0.0587976, 0.00783969)
+                                id: leftShoulder
+                                objectName: "LeftShoulder"
+                                position: Qt.vector3d(-0.0313986, 0.0549475, 0.00392482)
                                 Node {
-                                    id: leftForeArm
-                                    objectName: "LeftForeArm"
-                                    position: Qt.vector3d(-0.0587976, -0.0313587, 0)
+                                    id: leftArm
+                                    objectName: "LeftArm"
+                                    position: Qt.vector3d(-0.0627971, -0.0313986, 0)
                                     Node {
-                                        id: leftHand
-                                        objectName: "LeftHand"
-                                        position: Qt.vector3d(-0.129355, -0.0156794, 0.00391984)
+                                        id: leftForeArm
+                                        objectName: "LeftForeArm"
+                                        position: Qt.vector3d(-0.129519, -0.0156993, -0.00784964)
                                         Node {
-                                            id: joint_9
-                                            objectName: "joint_9"
-                                            position: Qt.vector3d(-0.164633, 0.00391985, -0.00783968)
+                                            id: leftHand
+                                            objectName: "LeftHand"
+                                            position: Qt.vector3d(-0.168767, 0, -0.00784964)
                                             Node {
                                                 id: joint_10
                                                 objectName: "joint_10"
-                                                position: Qt.vector3d(-0.0156794, 0.0156794, -0.00391984)
+                                                position: Qt.vector3d(-0.0196241, 0.0117745, 0)
                                                 Node {
                                                     id: joint_11
                                                     objectName: "joint_11"
-                                                    position: Qt.vector3d(-0.0117595, 0.0117595, -0.00391984)
+                                                    position: Qt.vector3d(-0.0156993, 0.0117745, 0)
                                                     Node {
                                                         id: joint_12
                                                         objectName: "joint_12"
-                                                        position: Qt.vector3d(-0.0117595, 0.0156794, -0.0117595)
+                                                        position: Qt.vector3d(-0.0117745, 0.0117745, 0.00392482)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_13
                                                 objectName: "joint_13"
-                                                position: Qt.vector3d(-0.0548778, 0.0195992, 0.00391984)
+                                                position: Qt.vector3d(-0.0588723, 0.0117745, 0.00392482)
                                                 Node {
                                                     id: joint_14
                                                     objectName: "joint_14"
-                                                    position: Qt.vector3d(-0.0195992, 0.00391984, 0)
+                                                    position: Qt.vector3d(-0.0156993, 0, 0)
                                                     Node {
                                                         id: joint_15
                                                         objectName: "joint_15"
-                                                        position: Qt.vector3d(-0.0156794, 0, 0)
+                                                        position: Qt.vector3d(-0.0156993, 0, 0)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_16
                                                 objectName: "joint_16"
-                                                position: Qt.vector3d(-0.0587977, 0.00783968, 0.00391984)
+                                                position: Qt.vector3d(-0.0588723, 0, 0.00392482)
                                                 Node {
                                                     id: joint_17
                                                     objectName: "joint_17"
-                                                    position: Qt.vector3d(-0.023519, 0, 0)
+                                                    position: Qt.vector3d(-0.0196241, 0, -0.00392482)
                                                     Node {
                                                         id: joint_18
                                                         objectName: "joint_18"
-                                                        position: Qt.vector3d(-0.0195992, -0.00391984, 0)
+                                                        position: Qt.vector3d(-0.0156993, 0, 0)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_19
                                                 objectName: "joint_19"
-                                                position: Qt.vector3d(-0.0587977, -0.00783969, 0)
+                                                position: Qt.vector3d(-0.0588723, -0.0117745, 0)
                                                 Node {
                                                     id: joint_20
                                                     objectName: "joint_20"
-                                                    position: Qt.vector3d(-0.0195992, 0, 0)
+                                                    position: Qt.vector3d(-0.0156993, 0, -0.00392482)
                                                     Node {
                                                         id: joint_21
                                                         objectName: "joint_21"
-                                                        position: Qt.vector3d(-0.0195992, 0, 0)
+                                                        position: Qt.vector3d(-0.0156993, 0, -0.00392482)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_22
                                                 objectName: "joint_22"
-                                                position: Qt.vector3d(-0.0548778, -0.0195992, 0)
+                                                position: Qt.vector3d(-0.0549475, -0.0196241, -0.00392482)
                                                 Node {
                                                     id: joint_23
                                                     objectName: "joint_23"
-                                                    position: Qt.vector3d(-0.0156794, -0.00391984, -0.00391984)
+                                                    position: Qt.vector3d(-0.0156993, -0.00392482, -0.00392482)
                                                     Node {
                                                         id: joint_24
                                                         objectName: "joint_24"
-                                                        position: Qt.vector3d(-0.0117595, -0.00391985, -0.00391984)
+                                                        position: Qt.vector3d(-0.0117745, -0.00392483, -0.00392482)
                                                     }
                                                 }
                                             }
@@ -283,93 +282,93 @@ Node {
                                 }
                             }
                             Node {
-                                id: rightArm
-                                objectName: "RightArm"
-                                position: Qt.vector3d(0.0313587, 0.0587976, 0.00783969)
+                                id: rightShoulder
+                                objectName: "RightShoulder"
+                                position: Qt.vector3d(0.0313986, 0.0549475, 0.00392482)
                                 Node {
-                                    id: rightForeArm
-                                    objectName: "RightForeArm"
-                                    position: Qt.vector3d(0.0587976, -0.0313587, 0)
+                                    id: rightArm
+                                    objectName: "RightArm"
+                                    position: Qt.vector3d(0.0627971, -0.0313986, 0)
                                     Node {
-                                        id: rightHand
-                                        objectName: "RightHand"
-                                        position: Qt.vector3d(0.129355, -0.0156794, 0.00391984)
+                                        id: rightForeArm
+                                        objectName: "RightForeArm"
+                                        position: Qt.vector3d(0.129519, -0.0156993, -0.00784964)
                                         Node {
-                                            id: joint_28
-                                            objectName: "joint_28"
-                                            position: Qt.vector3d(0.164633, 0.00391985, -0.00783968)
+                                            id: rightHand
+                                            objectName: "RightHand"
+                                            position: Qt.vector3d(0.168767, 0, 0.00392482)
                                             Node {
                                                 id: joint_29
                                                 objectName: "joint_29"
-                                                position: Qt.vector3d(0.0156794, 0.0156794, -0.00391984)
+                                                position: Qt.vector3d(0.0196241, 0.0117745, 0)
                                                 Node {
                                                     id: joint_30
                                                     objectName: "joint_30"
-                                                    position: Qt.vector3d(0.0117595, 0.0117595, -0.00391984)
+                                                    position: Qt.vector3d(0.0156993, 0.0117745, 0)
                                                     Node {
                                                         id: joint_31
                                                         objectName: "joint_31"
-                                                        position: Qt.vector3d(0.0117595, 0.0156794, -0.0117595)
+                                                        position: Qt.vector3d(0.00784963, 0.0117745, 0)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_32
                                                 objectName: "joint_32"
-                                                position: Qt.vector3d(0.0548778, 0.0195992, 0.00391984)
+                                                position: Qt.vector3d(0.0588723, 0.0117745, 0)
                                                 Node {
                                                     id: joint_33
                                                     objectName: "joint_33"
-                                                    position: Qt.vector3d(0.0195992, 0.00391984, 0)
+                                                    position: Qt.vector3d(0.0156993, 0, 0)
                                                     Node {
                                                         id: joint_34
                                                         objectName: "joint_34"
-                                                        position: Qt.vector3d(0.0156794, 0, 0)
+                                                        position: Qt.vector3d(0.0156993, 0, 0)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_35
                                                 objectName: "joint_35"
-                                                position: Qt.vector3d(0.0587977, 0.00783968, 0.00391984)
+                                                position: Qt.vector3d(0.0588723, 0, 0)
                                                 Node {
                                                     id: joint_36
                                                     objectName: "joint_36"
-                                                    position: Qt.vector3d(0.023519, 0, 0)
+                                                    position: Qt.vector3d(0.0196241, 0, 0)
                                                     Node {
                                                         id: joint_37
                                                         objectName: "joint_37"
-                                                        position: Qt.vector3d(0.0195992, -0.00391984, 0)
+                                                        position: Qt.vector3d(0.0156993, 0, 0)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_38
                                                 objectName: "joint_38"
-                                                position: Qt.vector3d(0.0627175, -0.00783969, 0)
+                                                position: Qt.vector3d(0.0588723, -0.0117745, -0.00392482)
                                                 Node {
                                                     id: joint_39
                                                     objectName: "joint_39"
-                                                    position: Qt.vector3d(0.0156794, 0, 0)
+                                                    position: Qt.vector3d(0.0156993, 0, 0)
                                                     Node {
                                                         id: joint_40
                                                         objectName: "joint_40"
-                                                        position: Qt.vector3d(0.0195992, 0, 0)
+                                                        position: Qt.vector3d(0.0156993, 0, -0.00784964)
                                                     }
                                                 }
                                             }
                                             Node {
                                                 id: joint_41
                                                 objectName: "joint_41"
-                                                position: Qt.vector3d(0.0548778, -0.0195992, 0)
+                                                position: Qt.vector3d(0.0549475, -0.0196241, -0.00392482)
                                                 Node {
                                                     id: joint_42
                                                     objectName: "joint_42"
-                                                    position: Qt.vector3d(0.0156794, -0.00391984, -0.00391984)
+                                                    position: Qt.vector3d(0.0156993, -0.00392482, -0.00392482)
                                                     Node {
                                                         id: joint_43
                                                         objectName: "joint_43"
-                                                        position: Qt.vector3d(0.0117595, -0.00391985, -0.00391984)
+                                                        position: Qt.vector3d(0.0117745, -0.00392483, 0)
                                                     }
                                                 }
                                             }
@@ -383,19 +382,19 @@ Node {
                 Node {
                     id: leftUpLeg
                     objectName: "LeftUpLeg"
-                    position: Qt.vector3d(-0.0470381, -0.0235191, 0.00783969)
+                    position: Qt.vector3d(-0.0470978, -0.0235489, 0)
                     Node {
                         id: leftLeg
                         objectName: "LeftLeg"
-                        position: Qt.vector3d(-0.0235191, -0.235191, 0)
+                        position: Qt.vector3d(-0.0196241, -0.235489, 0.00784964)
                         Node {
                             id: leftFoot
                             objectName: "LeftFoot"
-                            position: Qt.vector3d(-0.0195992, -0.231271, 0.0274389)
+                            position: Qt.vector3d(-0.0274737, -0.235489, 0.0196241)
                             Node {
                                 id: joint_47
                                 objectName: "joint_47"
-                                position: Qt.vector3d(-0.0195992, -0.0509579, -0.0627175)
+                                position: Qt.vector3d(-0.0196241, -0.0510226, -0.0627971)
                             }
                         }
                     }
@@ -403,19 +402,19 @@ Node {
                 Node {
                     id: rightUpLeg
                     objectName: "RightUpLeg"
-                    position: Qt.vector3d(0.0470381, -0.0235191, 0.00391984)
+                    position: Qt.vector3d(0.0470978, -0.0235489, 0)
                     Node {
                         id: rightLeg
                         objectName: "RightLeg"
-                        position: Qt.vector3d(0.0235191, -0.235191, 0.00391984)
+                        position: Qt.vector3d(0.0196241, -0.235489, 0.00784964)
                         Node {
                             id: rightFoot
                             objectName: "RightFoot"
-                            position: Qt.vector3d(0.0195992, -0.231271, 0.0195992)
+                            position: Qt.vector3d(0.0274737, -0.235489, 0.0156993)
                             Node {
                                 id: joint_51
                                 objectName: "joint_51"
-                                position: Qt.vector3d(0.0195992, -0.0509579, -0.0548778)
+                                position: Qt.vector3d(0.0196241, -0.0510226, -0.0588723)
                             }
                         }
                     }
@@ -423,119 +422,17 @@ Node {
             }
         }
         Model {
-            id: a7_mesh
-            objectName: "a7_mesh"
+            id: node3_Idle_mesh
+            objectName: "3_Idle_mesh"
             source: "meshes/meshes_0__mesh.mesh"
             skin: skin
             materials: [
-                qtmesh_gen3d_1_1790477819924_mesh_mat_material
+                qtmesh_gen3d_1_1796185961931_mesh_mat_material
             ]
         }
     }
 
     // Animations:
-    Timeline {
-        id: bite_timeline
-        objectName: "Bite"
-        property real framesPerSecond: 1000
-        startFrame: 0
-        endFrame: 967
-        currentFrame: 0
-        enabled: node.clip === "Bite"
-        animations: TimelineAnimation {
-            duration: 967
-            from: 0
-            to: 967
-            running: node.clip === "Bite"
-            loops: 1
-            onFinished: Qt.callLater(function() { if (node) node.clipFinished("Bite") })
-        }
-        KeyframeGroup {
-            target: rightFoot
-            property: "rotation"
-            keyframeSource: "animations/rightFoot_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftFoot
-            property: "rotation"
-            keyframeSource: "animations/leftFoot_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: neck
-            property: "rotation"
-            keyframeSource: "animations/neck_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: rightLeg
-            property: "rotation"
-            keyframeSource: "animations/rightLeg_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftLeg
-            property: "rotation"
-            keyframeSource: "animations/leftLeg_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: rightUpLeg
-            property: "rotation"
-            keyframeSource: "animations/rightUpLeg_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftUpLeg
-            property: "rotation"
-            keyframeSource: "animations/leftUpLeg_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: rightHand
-            property: "rotation"
-            keyframeSource: "animations/rightHand_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: rightForeArm
-            property: "rotation"
-            keyframeSource: "animations/rightForeArm_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: rightArm
-            property: "rotation"
-            keyframeSource: "animations/rightArm_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftForeArm
-            property: "rotation"
-            keyframeSource: "animations/leftForeArm_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: spine
-            property: "rotation"
-            keyframeSource: "animations/spine_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftArm
-            property: "rotation"
-            keyframeSource: "animations/leftArm_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: spine1
-            property: "rotation"
-            keyframeSource: "animations/spine1_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: leftHand
-            property: "rotation"
-            keyframeSource: "animations/leftHand_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: hips
-            property: "rotation"
-            keyframeSource: "animations/hips_rotation_0.qad"
-        }
-        KeyframeGroup {
-            target: spine2
-            property: "rotation"
-            keyframeSource: "animations/spine2_rotation_0.qad"
-        }
-    }
     Timeline {
         id: idle_timeline
         objectName: "Idle"
@@ -552,9 +449,390 @@ Node {
             loops: Animation.Infinite
         }
         KeyframeGroup {
+            target: joint_43
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.985907, 0.028342, -0.0327019, -0.161602)
+            }
+        }
+        KeyframeGroup {
+            target: joint_40
+            property: "rotation"
+            keyframeSource: "animations/joint_40_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_37
+            property: "rotation"
+            keyframeSource: "animations/joint_37_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_34
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.993669, 0.0216189, -0.0233607, -0.107748)
+            }
+        }
+        KeyframeGroup {
+            target: joint_33
+            property: "rotation"
+            keyframeSource: "animations/joint_33_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_31
+            property: "rotation"
+            keyframeSource: "animations/joint_31_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_24
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.986329, -0.0206017, 0.0234948, 0.161797)
+            }
+        }
+        KeyframeGroup {
+            target: joint_21
+            property: "rotation"
+            keyframeSource: "animations/joint_21_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_18
+            property: "rotation"
+            keyframeSource: "animations/joint_18_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_15
+            property: "rotation"
+            keyframeSource: "animations/joint_15_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: head
+            property: "rotation"
+            keyframeSource: "animations/head_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftFoot
+            property: "rotation"
+            keyframeSource: "animations/leftFoot_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_42
+            property: "rotation"
+            keyframeSource: "animations/joint_42_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_39
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.964408, -0.0364923, -0.210004, -0.156472)
+            }
+        }
+        KeyframeGroup {
+            target: joint_36
+            property: "rotation"
+            keyframeSource: "animations/joint_36_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_32
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.82369, 0.272463, -0.440789, 0.230224)
+            }
+        }
+        KeyframeGroup {
+            target: joint_30
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.969926, 0.170917, -0.111478, -0.132681)
+            }
+        }
+        KeyframeGroup {
+            target: joint_23
+            property: "rotation"
+            keyframeSource: "animations/joint_23_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_20
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.955732, -0.0778828, -0.0370311, 0.281317)
+            }
+        }
+        KeyframeGroup {
+            target: joint_17
+            property: "rotation"
+            keyframeSource: "animations/joint_17_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_14
+            property: "rotation"
+            keyframeSource: "animations/joint_14_rotation_0.qad"
+        }
+        KeyframeGroup {
             target: rightFoot
             property: "rotation"
-            keyframeSource: "animations/rightFoot_rotation_1.qad"
+            keyframeSource: "animations/rightFoot_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: neck
+            property: "rotation"
+            keyframeSource: "animations/neck_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_12
+            property: "rotation"
+            keyframeSource: "animations/joint_12_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: rightLeg
+            property: "rotation"
+            keyframeSource: "animations/rightLeg_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_11
+            property: "rotation"
+            keyframeSource: "animations/joint_11_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: rightUpLeg
+            property: "rotation"
+            keyframeSource: "animations/rightUpLeg_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftLeg
+            property: "rotation"
+            keyframeSource: "animations/leftLeg_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_41
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.846049, 0.277651, -0.386609, 0.240093)
+            }
+        }
+        KeyframeGroup {
+            target: joint_38
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.879866, 0.296319, -0.335339, 0.159934)
+            }
+        }
+        KeyframeGroup {
+            target: joint_35
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.862748, 0.28804, -0.374616, 0.179893)
+            }
+        }
+        KeyframeGroup {
+            target: leftUpLeg
+            property: "rotation"
+            keyframeSource: "animations/leftUpLeg_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_29
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.937162, 0.294244, -0.13451, -0.130597)
+            }
+        }
+        KeyframeGroup {
+            target: rightForeArm
+            property: "rotation"
+            keyframeSource: "animations/rightForeArm_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: rightArm
+            property: "rotation"
+            keyframeSource: "animations/rightArm_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: rightShoulder
+            property: "rotation"
+            keyframeSource: "animations/rightShoulder_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_22
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.807057, 0.258005, 0.477644, -0.232268)
+            }
+        }
+        KeyframeGroup {
+            target: rightHand
+            property: "rotation"
+            keyframeSource: "animations/rightHand_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_19
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.800582, 0.31024, 0.489978, -0.150801)
+            }
+        }
+        KeyframeGroup {
+            target: joint_16
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.828225, 0.325631, 0.445909, -0.0957718)
+            }
+        }
+        KeyframeGroup {
+            target: hips
+            property: "position"
+            keyframeSource: "animations/hips_position_0.qad"
+        }
+        KeyframeGroup {
+            target: hips
+            property: "rotation"
+            keyframeSource: "animations/hips_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_10
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.917676, 0.315371, 0.153818, 0.186419)
+            }
+        }
+        KeyframeGroup {
+            target: spine2
+            property: "rotation"
+            keyframeSource: "animations/spine2_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftHand
+            property: "rotation"
+            keyframeSource: "animations/leftHand_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftArm
+            property: "rotation"
+            keyframeSource: "animations/leftArm_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: spine
+            property: "rotation"
+            keyframeSource: "animations/spine_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftShoulder
+            property: "rotation"
+            keyframeSource: "animations/leftShoulder_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: joint_13
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.832866, 0.292907, 0.4302, -0.18833)
+            }
+        }
+        KeyframeGroup {
+            target: spine1
+            property: "rotation"
+            keyframeSource: "animations/spine1_rotation_0.qad"
+        }
+        KeyframeGroup {
+            target: leftForeArm
+            property: "rotation"
+            keyframeSource: "animations/leftForeArm_rotation_0.qad"
+        }
+    }
+    Timeline {
+        id: walk_timeline
+        objectName: "Walk"
+        property real framesPerSecond: 1000
+        startFrame: 0
+        endFrame: 1967
+        currentFrame: 0
+        enabled: node.clip === "Walk"
+        animations: TimelineAnimation {
+            duration: 1967
+            from: 0
+            to: 1967
+            running: node.clip === "Walk"
+            loops: Animation.Infinite
+        }
+        KeyframeGroup {
+            target: joint_43
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.985907, 0.028342, -0.032702, -0.161602)
+            }
+        }
+        KeyframeGroup {
+            target: joint_40
+            property: "rotation"
+            keyframeSource: "animations/joint_40_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_37
+            property: "rotation"
+            keyframeSource: "animations/joint_37_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_34
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.993669, 0.0216189, -0.0233607, -0.107748)
+            }
+        }
+        KeyframeGroup {
+            target: joint_33
+            property: "rotation"
+            keyframeSource: "animations/joint_33_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_31
+            property: "rotation"
+            keyframeSource: "animations/joint_31_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_24
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.986329, -0.0206017, 0.0234948, 0.161798)
+            }
+        }
+        KeyframeGroup {
+            target: joint_21
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.984652, -0.0536512, -0.01263, 0.165598)
+            }
+        }
+        KeyframeGroup {
+            target: joint_18
+            property: "rotation"
+            keyframeSource: "animations/joint_18_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_15
+            property: "rotation"
+            keyframeSource: "animations/joint_15_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: head
+            property: "rotation"
+            keyframeSource: "animations/head_rotation_1.qad"
         }
         KeyframeGroup {
             target: leftFoot
@@ -562,9 +840,76 @@ Node {
             keyframeSource: "animations/leftFoot_rotation_1.qad"
         }
         KeyframeGroup {
+            target: joint_42
+            property: "rotation"
+            keyframeSource: "animations/joint_42_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_39
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.964408, -0.0364923, -0.210004, -0.156472)
+            }
+        }
+        KeyframeGroup {
+            target: joint_36
+            property: "rotation"
+            keyframeSource: "animations/joint_36_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_32
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.82369, 0.272463, -0.440789, 0.230224)
+            }
+        }
+        KeyframeGroup {
+            target: joint_30
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.969926, 0.170918, -0.111478, -0.132681)
+            }
+        }
+        KeyframeGroup {
+            target: joint_23
+            property: "rotation"
+            keyframeSource: "animations/joint_23_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_20
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.955732, -0.0778827, -0.0370311, 0.281317)
+            }
+        }
+        KeyframeGroup {
+            target: joint_17
+            property: "rotation"
+            keyframeSource: "animations/joint_17_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_14
+            property: "rotation"
+            keyframeSource: "animations/joint_14_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: rightFoot
+            property: "rotation"
+            keyframeSource: "animations/rightFoot_rotation_1.qad"
+        }
+        KeyframeGroup {
             target: neck
             property: "rotation"
             keyframeSource: "animations/neck_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_12
+            property: "rotation"
+            keyframeSource: "animations/joint_12_rotation_1.qad"
         }
         KeyframeGroup {
             target: rightLeg
@@ -572,9 +917,9 @@ Node {
             keyframeSource: "animations/rightLeg_rotation_1.qad"
         }
         KeyframeGroup {
-            target: leftLeg
+            target: joint_11
             property: "rotation"
-            keyframeSource: "animations/leftLeg_rotation_1.qad"
+            keyframeSource: "animations/joint_11_rotation_1.qad"
         }
         KeyframeGroup {
             target: rightUpLeg
@@ -582,14 +927,46 @@ Node {
             keyframeSource: "animations/rightUpLeg_rotation_1.qad"
         }
         KeyframeGroup {
+            target: leftLeg
+            property: "rotation"
+            keyframeSource: "animations/leftLeg_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_41
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.846049, 0.277651, -0.386609, 0.240093)
+            }
+        }
+        KeyframeGroup {
+            target: joint_38
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.879866, 0.296319, -0.335339, 0.159934)
+            }
+        }
+        KeyframeGroup {
+            target: joint_35
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.862748, 0.28804, -0.374616, 0.179893)
+            }
+        }
+        KeyframeGroup {
             target: leftUpLeg
             property: "rotation"
             keyframeSource: "animations/leftUpLeg_rotation_1.qad"
         }
         KeyframeGroup {
-            target: rightHand
+            target: joint_29
             property: "rotation"
-            keyframeSource: "animations/rightHand_rotation_1.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.937162, 0.294244, -0.13451, -0.130597)
+            }
         }
         KeyframeGroup {
             target: rightForeArm
@@ -602,29 +979,43 @@ Node {
             keyframeSource: "animations/rightArm_rotation_1.qad"
         }
         KeyframeGroup {
-            target: leftForeArm
+            target: rightShoulder
             property: "rotation"
-            keyframeSource: "animations/leftForeArm_rotation_1.qad"
+            keyframeSource: "animations/rightShoulder_rotation_1.qad"
         }
         KeyframeGroup {
-            target: spine
+            target: joint_22
             property: "rotation"
-            keyframeSource: "animations/spine_rotation_1.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.807057, 0.258005, 0.477644, -0.232268)
+            }
         }
         KeyframeGroup {
-            target: leftArm
+            target: rightHand
             property: "rotation"
-            keyframeSource: "animations/leftArm_rotation_1.qad"
+            keyframeSource: "animations/rightHand_rotation_1.qad"
         }
         KeyframeGroup {
-            target: spine1
+            target: joint_19
             property: "rotation"
-            keyframeSource: "animations/spine1_rotation_1.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.800582, 0.31024, 0.489978, -0.150801)
+            }
         }
         KeyframeGroup {
-            target: leftHand
+            target: joint_16
             property: "rotation"
-            keyframeSource: "animations/leftHand_rotation_1.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.828225, 0.325631, 0.445909, -0.0957717)
+            }
+        }
+        KeyframeGroup {
+            target: hips
+            property: "position"
+            keyframeSource: "animations/hips_position_1.qad"
         }
         KeyframeGroup {
             target: hips
@@ -632,9 +1023,55 @@ Node {
             keyframeSource: "animations/hips_rotation_1.qad"
         }
         KeyframeGroup {
+            target: joint_10
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.917676, 0.315371, 0.153818, 0.186419)
+            }
+        }
+        KeyframeGroup {
             target: spine2
             property: "rotation"
             keyframeSource: "animations/spine2_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: leftHand
+            property: "rotation"
+            keyframeSource: "animations/leftHand_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: leftArm
+            property: "rotation"
+            keyframeSource: "animations/leftArm_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: spine
+            property: "rotation"
+            keyframeSource: "animations/spine_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: leftShoulder
+            property: "rotation"
+            keyframeSource: "animations/leftShoulder_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: joint_13
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.832866, 0.292906, 0.4302, -0.18833)
+            }
+        }
+        KeyframeGroup {
+            target: spine1
+            property: "rotation"
+            keyframeSource: "animations/spine1_rotation_1.qad"
+        }
+        KeyframeGroup {
+            target: leftForeArm
+            property: "rotation"
+            keyframeSource: "animations/leftForeArm_rotation_1.qad"
         }
     }
     Timeline {
@@ -642,20 +1079,79 @@ Node {
         objectName: "Run"
         property real framesPerSecond: 1000
         startFrame: 0
-        endFrame: 767
+        endFrame: 1567
         currentFrame: 0
         enabled: node.clip === "Run"
         animations: TimelineAnimation {
-            duration: 767
+            duration: 1567
             from: 0
-            to: 767
+            to: 1567
             running: node.clip === "Run"
             loops: Animation.Infinite
         }
         KeyframeGroup {
-            target: rightFoot
+            target: joint_43
             property: "rotation"
-            keyframeSource: "animations/rightFoot_rotation_2.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.985907, 0.0283419, -0.0327019, -0.161602)
+            }
+        }
+        KeyframeGroup {
+            target: joint_40
+            property: "rotation"
+            keyframeSource: "animations/joint_40_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_37
+            property: "rotation"
+            keyframeSource: "animations/joint_37_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_34
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.993669, 0.0216189, -0.0233607, -0.107748)
+            }
+        }
+        KeyframeGroup {
+            target: joint_33
+            property: "rotation"
+            keyframeSource: "animations/joint_33_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_31
+            property: "rotation"
+            keyframeSource: "animations/joint_31_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_24
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.986329, -0.0206017, 0.0234948, 0.161797)
+            }
+        }
+        KeyframeGroup {
+            target: joint_21
+            property: "rotation"
+            keyframeSource: "animations/joint_21_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_18
+            property: "rotation"
+            keyframeSource: "animations/joint_18_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_15
+            property: "rotation"
+            keyframeSource: "animations/joint_15_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: head
+            property: "rotation"
+            keyframeSource: "animations/head_rotation_2.qad"
         }
         KeyframeGroup {
             target: leftFoot
@@ -663,9 +1159,76 @@ Node {
             keyframeSource: "animations/leftFoot_rotation_2.qad"
         }
         KeyframeGroup {
+            target: joint_42
+            property: "rotation"
+            keyframeSource: "animations/joint_42_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_39
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.964408, -0.0364923, -0.210004, -0.156472)
+            }
+        }
+        KeyframeGroup {
+            target: joint_36
+            property: "rotation"
+            keyframeSource: "animations/joint_36_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_32
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.82369, 0.272463, -0.440789, 0.230224)
+            }
+        }
+        KeyframeGroup {
+            target: joint_30
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.969926, 0.170918, -0.111478, -0.132681)
+            }
+        }
+        KeyframeGroup {
+            target: joint_23
+            property: "rotation"
+            keyframeSource: "animations/joint_23_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_20
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.955732, -0.0778828, -0.0370311, 0.281317)
+            }
+        }
+        KeyframeGroup {
+            target: joint_17
+            property: "rotation"
+            keyframeSource: "animations/joint_17_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_14
+            property: "rotation"
+            keyframeSource: "animations/joint_14_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: rightFoot
+            property: "rotation"
+            keyframeSource: "animations/rightFoot_rotation_2.qad"
+        }
+        KeyframeGroup {
             target: neck
             property: "rotation"
             keyframeSource: "animations/neck_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_12
+            property: "rotation"
+            keyframeSource: "animations/joint_12_rotation_2.qad"
         }
         KeyframeGroup {
             target: rightLeg
@@ -673,9 +1236,9 @@ Node {
             keyframeSource: "animations/rightLeg_rotation_2.qad"
         }
         KeyframeGroup {
-            target: leftLeg
+            target: joint_11
             property: "rotation"
-            keyframeSource: "animations/leftLeg_rotation_2.qad"
+            keyframeSource: "animations/joint_11_rotation_2.qad"
         }
         KeyframeGroup {
             target: rightUpLeg
@@ -683,14 +1246,46 @@ Node {
             keyframeSource: "animations/rightUpLeg_rotation_2.qad"
         }
         KeyframeGroup {
+            target: leftLeg
+            property: "rotation"
+            keyframeSource: "animations/leftLeg_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_41
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.846049, 0.277651, -0.386609, 0.240093)
+            }
+        }
+        KeyframeGroup {
+            target: joint_38
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.879866, 0.296319, -0.335339, 0.159934)
+            }
+        }
+        KeyframeGroup {
+            target: joint_35
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.862748, 0.28804, -0.374616, 0.179893)
+            }
+        }
+        KeyframeGroup {
             target: leftUpLeg
             property: "rotation"
             keyframeSource: "animations/leftUpLeg_rotation_2.qad"
         }
         KeyframeGroup {
-            target: rightHand
+            target: joint_29
             property: "rotation"
-            keyframeSource: "animations/rightHand_rotation_2.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.937162, 0.294244, -0.13451, -0.130597)
+            }
         }
         KeyframeGroup {
             target: rightForeArm
@@ -703,29 +1298,43 @@ Node {
             keyframeSource: "animations/rightArm_rotation_2.qad"
         }
         KeyframeGroup {
-            target: leftForeArm
+            target: rightShoulder
             property: "rotation"
-            keyframeSource: "animations/leftForeArm_rotation_2.qad"
+            keyframeSource: "animations/rightShoulder_rotation_2.qad"
         }
         KeyframeGroup {
-            target: spine
+            target: joint_22
             property: "rotation"
-            keyframeSource: "animations/spine_rotation_2.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.807057, 0.258005, 0.477644, -0.232268)
+            }
         }
         KeyframeGroup {
-            target: leftArm
+            target: rightHand
             property: "rotation"
-            keyframeSource: "animations/leftArm_rotation_2.qad"
+            keyframeSource: "animations/rightHand_rotation_2.qad"
         }
         KeyframeGroup {
-            target: spine1
+            target: joint_19
             property: "rotation"
-            keyframeSource: "animations/spine1_rotation_2.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.800582, 0.31024, 0.489978, -0.150801)
+            }
         }
         KeyframeGroup {
-            target: leftHand
+            target: joint_16
             property: "rotation"
-            keyframeSource: "animations/leftHand_rotation_2.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.828226, 0.325631, 0.445909, -0.0957716)
+            }
+        }
+        KeyframeGroup {
+            target: hips
+            property: "position"
+            keyframeSource: "animations/hips_position_2.qad"
         }
         KeyframeGroup {
             target: hips
@@ -733,30 +1342,129 @@ Node {
             keyframeSource: "animations/hips_rotation_2.qad"
         }
         KeyframeGroup {
+            target: joint_10
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.917676, 0.315371, 0.153818, 0.186419)
+            }
+        }
+        KeyframeGroup {
             target: spine2
             property: "rotation"
             keyframeSource: "animations/spine2_rotation_2.qad"
         }
+        KeyframeGroup {
+            target: leftHand
+            property: "rotation"
+            keyframeSource: "animations/leftHand_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: leftArm
+            property: "rotation"
+            keyframeSource: "animations/leftArm_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: spine
+            property: "rotation"
+            keyframeSource: "animations/spine_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: leftShoulder
+            property: "rotation"
+            keyframeSource: "animations/leftShoulder_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: joint_13
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.832866, 0.292906, 0.4302, -0.18833)
+            }
+        }
+        KeyframeGroup {
+            target: spine1
+            property: "rotation"
+            keyframeSource: "animations/spine1_rotation_2.qad"
+        }
+        KeyframeGroup {
+            target: leftForeArm
+            property: "rotation"
+            keyframeSource: "animations/leftForeArm_rotation_2.qad"
+        }
     }
     Timeline {
-        id: walk_timeline
-        objectName: "Walk"
+        id: bite_timeline
+        objectName: "Bite"
         property real framesPerSecond: 1000
         startFrame: 0
         endFrame: 1167
         currentFrame: 0
-        enabled: node.clip === "Walk"
+        enabled: node.clip === "Bite"
         animations: TimelineAnimation {
             duration: 1167
             from: 0
             to: 1167
-            running: node.clip === "Walk"
+            running: node.clip === "Bite"
             loops: Animation.Infinite
         }
         KeyframeGroup {
-            target: rightFoot
+            target: joint_43
             property: "rotation"
-            keyframeSource: "animations/rightFoot_rotation_3.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.985907, 0.0283419, -0.032702, -0.161602)
+            }
+        }
+        KeyframeGroup {
+            target: joint_40
+            property: "rotation"
+            keyframeSource: "animations/joint_40_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_37
+            property: "rotation"
+            keyframeSource: "animations/joint_37_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_34
+            property: "rotation"
+            keyframeSource: "animations/joint_34_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_33
+            property: "rotation"
+            keyframeSource: "animations/joint_33_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_31
+            property: "rotation"
+            keyframeSource: "animations/joint_31_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_24
+            property: "rotation"
+            keyframeSource: "animations/joint_24_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_21
+            property: "rotation"
+            keyframeSource: "animations/joint_21_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_18
+            property: "rotation"
+            keyframeSource: "animations/joint_18_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_15
+            property: "rotation"
+            keyframeSource: "animations/joint_15_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: head
+            property: "rotation"
+            keyframeSource: "animations/head_rotation_3.qad"
         }
         KeyframeGroup {
             target: leftFoot
@@ -764,9 +1472,76 @@ Node {
             keyframeSource: "animations/leftFoot_rotation_3.qad"
         }
         KeyframeGroup {
+            target: joint_42
+            property: "rotation"
+            keyframeSource: "animations/joint_42_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_39
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.964408, -0.0364924, -0.210004, -0.156472)
+            }
+        }
+        KeyframeGroup {
+            target: joint_36
+            property: "rotation"
+            keyframeSource: "animations/joint_36_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_32
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.82369, 0.272464, -0.440789, 0.230224)
+            }
+        }
+        KeyframeGroup {
+            target: joint_30
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.969926, 0.170917, -0.111477, -0.132681)
+            }
+        }
+        KeyframeGroup {
+            target: joint_23
+            property: "rotation"
+            keyframeSource: "animations/joint_23_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_20
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.955732, -0.0778828, -0.0370312, 0.281317)
+            }
+        }
+        KeyframeGroup {
+            target: joint_17
+            property: "rotation"
+            keyframeSource: "animations/joint_17_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_14
+            property: "rotation"
+            keyframeSource: "animations/joint_14_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: rightFoot
+            property: "rotation"
+            keyframeSource: "animations/rightFoot_rotation_3.qad"
+        }
+        KeyframeGroup {
             target: neck
             property: "rotation"
             keyframeSource: "animations/neck_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_12
+            property: "rotation"
+            keyframeSource: "animations/joint_12_rotation_3.qad"
         }
         KeyframeGroup {
             target: rightLeg
@@ -774,9 +1549,9 @@ Node {
             keyframeSource: "animations/rightLeg_rotation_3.qad"
         }
         KeyframeGroup {
-            target: leftLeg
+            target: joint_11
             property: "rotation"
-            keyframeSource: "animations/leftLeg_rotation_3.qad"
+            keyframeSource: "animations/joint_11_rotation_3.qad"
         }
         KeyframeGroup {
             target: rightUpLeg
@@ -784,14 +1559,46 @@ Node {
             keyframeSource: "animations/rightUpLeg_rotation_3.qad"
         }
         KeyframeGroup {
+            target: leftLeg
+            property: "rotation"
+            keyframeSource: "animations/leftLeg_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_41
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.846049, 0.277651, -0.386609, 0.240093)
+            }
+        }
+        KeyframeGroup {
+            target: joint_38
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.879866, 0.296319, -0.335339, 0.159934)
+            }
+        }
+        KeyframeGroup {
+            target: joint_35
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.862748, 0.28804, -0.374616, 0.179894)
+            }
+        }
+        KeyframeGroup {
             target: leftUpLeg
             property: "rotation"
             keyframeSource: "animations/leftUpLeg_rotation_3.qad"
         }
         KeyframeGroup {
-            target: rightHand
+            target: joint_29
             property: "rotation"
-            keyframeSource: "animations/rightHand_rotation_3.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.937162, 0.294244, -0.13451, -0.130597)
+            }
         }
         KeyframeGroup {
             target: rightForeArm
@@ -804,29 +1611,43 @@ Node {
             keyframeSource: "animations/rightArm_rotation_3.qad"
         }
         KeyframeGroup {
-            target: leftForeArm
+            target: rightShoulder
             property: "rotation"
-            keyframeSource: "animations/leftForeArm_rotation_3.qad"
+            keyframeSource: "animations/rightShoulder_rotation_3.qad"
         }
         KeyframeGroup {
-            target: spine
+            target: joint_22
             property: "rotation"
-            keyframeSource: "animations/spine_rotation_3.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.807057, 0.258005, 0.477644, -0.232268)
+            }
         }
         KeyframeGroup {
-            target: leftArm
+            target: rightHand
             property: "rotation"
-            keyframeSource: "animations/leftArm_rotation_3.qad"
+            keyframeSource: "animations/rightHand_rotation_3.qad"
         }
         KeyframeGroup {
-            target: spine1
+            target: joint_19
             property: "rotation"
-            keyframeSource: "animations/spine1_rotation_3.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.800582, 0.31024, 0.489978, -0.150801)
+            }
         }
         KeyframeGroup {
-            target: leftHand
+            target: joint_16
             property: "rotation"
-            keyframeSource: "animations/leftHand_rotation_3.qad"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.828225, 0.325631, 0.445909, -0.0957718)
+            }
+        }
+        KeyframeGroup {
+            target: hips
+            property: "position"
+            keyframeSource: "animations/hips_position_3.qad"
         }
         KeyframeGroup {
             target: hips
@@ -834,9 +1655,55 @@ Node {
             keyframeSource: "animations/hips_rotation_3.qad"
         }
         KeyframeGroup {
+            target: joint_10
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.917676, 0.315371, 0.153818, 0.186419)
+            }
+        }
+        KeyframeGroup {
             target: spine2
             property: "rotation"
             keyframeSource: "animations/spine2_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: leftHand
+            property: "rotation"
+            keyframeSource: "animations/leftHand_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: leftArm
+            property: "rotation"
+            keyframeSource: "animations/leftArm_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: spine
+            property: "rotation"
+            keyframeSource: "animations/spine_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: leftShoulder
+            property: "rotation"
+            keyframeSource: "animations/leftShoulder_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: joint_13
+            property: "rotation"
+            Keyframe {
+                frame: 0
+                value: Qt.quaternion(0.832866, 0.292907, 0.4302, -0.18833)
+            }
+        }
+        KeyframeGroup {
+            target: spine1
+            property: "rotation"
+            keyframeSource: "animations/spine1_rotation_3.qad"
+        }
+        KeyframeGroup {
+            target: leftForeArm
+            property: "rotation"
+            keyframeSource: "animations/leftForeArm_rotation_3.qad"
         }
     }
 }
